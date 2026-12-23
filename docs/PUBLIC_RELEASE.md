@@ -4,7 +4,7 @@
 
 ## 创意工坊公开核心版
 
-公开核心版只索引《群星》游戏本体与官方 DLC 中已经安装的内阁席位，不扫描当前玩家的第三方 Mod，也不覆盖 `council_view.gui`。事件式内阁指派界面仍然完整可用。
+公开核心版提供领袖招募池治理和内阁专注协议。内阁职位由原版或独立模组管理。
 
 构建命令：
 
@@ -64,7 +64,7 @@ Documents/Paradox Interactive/Stellaris/mod/stellaris_mod_enhancer_generated/
 Documents/Paradox Interactive/Stellaris/mod/stellaris_mod_enhancer_generated.mod
 ```
 
-生成版会写出 `DEPENDENCIES.md` 和 `generated_manifest.json`，仅记录实际贡献了内阁席位、触发条件或 UI 兼容文件的依赖名称与 Workshop ID。播放集、游戏版本或 UIOD 版本变化后，应重新运行生成器。
+生成版使用当前播放集适配飞升槽位、巨构和恒星基地功能。播放集或游戏版本变化后，可重新运行生成器。
 
 本地生成版是完整的独立版本，不能与创意工坊核心版同时启用。建议加载在所有内容 Mod 和 UI Mod 之后。
 
@@ -72,5 +72,3 @@ Documents/Paradox Interactive/Stellaris/mod/stellaris_mod_enhancer_generated.mod
 
 - 生成器不会修改 Steam Workshop 下载目录。
 - 只会重建带有 `.auto_qol_generated_output` 标记的专用输出目录。
-- 没有启用 `MORE COUNCIL POSITION` 时，不会借用其触发条件。
-- 只有当前播放集启用了 UI Overhaul Dynamic 时，才生成对应的 `council_view.gui` 兼容文件。

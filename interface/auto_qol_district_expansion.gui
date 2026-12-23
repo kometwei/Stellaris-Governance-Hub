@@ -1,12 +1,13 @@
 guiTypes = {
  containerWindowType = {
   name = "auto_qol_district_expansion_option"
-  size = { width = 630 height = 60 }
+  size = { width = 602 height = 60 }
+  moveable = no
   buttonType = {
    name = "option_button"
-   quadTextureSprite = "GFX_button_light"
+   quadTextureSprite = "GFX_auto_qol_moon_button"
    position = { x = 0 y = 0 }
-   size = { x = 630 y = 48 }
+   size = { x = 602 y = 48 }
    font = "cg_16b"
    text = "OPTION_TEXT"
   }
@@ -18,38 +19,26 @@ guiTypes = {
   orientation = center
   origo = center
   moveable = yes
-  size = { width = 1030 height = 720 }
-  background = { name = "background" quadTextureSprite = "GFX_auto_qol_console" }
-  containerWindowType = {
-   name = "console_header"
-   position = { x = 12 y = 8 }
-   size = { width = 1006 height = 86 }
-   background = { name = "background" quadTextureSprite = "GFX_auto_qol_panel" }
-  }
-  containerWindowType = {
-   name = "console_footer"
-   position = { x = 12 y = 600 }
-   size = { width = 1006 height = 108 }
-   background = { name = "background" quadTextureSprite = "GFX_auto_qol_panel" }
-  }
-
+  size = { width = 1008 height = 596 }
+  background = { name = "background" quadTextureSprite = "GFX_auto_qol_moon_base" }
+  iconType = { name = "emblem" spriteType = "GFX_auto_qol_moon_emblem" position = { x = 16 y = 12 } }
   containerWindowType = {
    name = "console_context"
-   position = { x = 12 y = 104 }
-   size = { width = 320 height = 486 }
-   background = { name = "background" quadTextureSprite = "GFX_auto_qol_panel" }
+   position = { x = 16 y = 72 }
+   size = { width = 324 height = 442 }
+   background = { name = "background" quadTextureSprite = "GFX_auto_qol_moon_context" }
   }
   containerWindowType = {
    name = "console_workspace"
-   position = { x = 342 y = 104 }
-   size = { width = 676 height = 486 }
-   background = { name = "background" quadTextureSprite = "GFX_auto_qol_panel" }
+   position = { x = 352 y = 72 }
+   size = { width = 640 height = 442 }
+   background = { name = "background" quadTextureSprite = "GFX_auto_qol_moon_card" }
   }
   buttonType = {
    name = "close"
-   quadTextureSprite = "GFX_main_close_button"
+   quadTextureSprite = "GFX_auto_qol_moon_close"
    orientation = upper_right
-   position = { x = -57 y = 14 }
+   position = { x = -56 y = 16 }
    shortcut = "ESCAPE"
    clicksound = "back_click"
   }
@@ -62,9 +51,9 @@ guiTypes = {
   instantTextBoxType = {
    name = "alien_message"
    font = "cg_16b"
-   position = { x = 22 y = 112 }
-   maxWidth = 300
-   maxHeight = 450
+   position = { x = 34 y = 94 }
+   maxWidth = 282
+   maxHeight = 394
    format = left
    scrollbarType = "standardtext_slider"
   }
@@ -109,13 +98,13 @@ guiTypes = {
   containerWindowType = {
    name = "EVENT_DIPLO"
    position = { x = 0 y = 0 }
-   instantTextBoxType = { name = "action_title" font = "malgun_goth_24" position = { x = 352 y = 116 } maxWidth = 630 maxHeight = 52 }
+   instantTextBoxType = { name = "action_title" font = "malgun_goth_24" position = { x = 370 y = 80 } maxWidth = 596 maxHeight = 28 }
    instantTextBoxType = { name = "action_desc" font = "malgun_goth_24" position = { x = -10000 y = -10000 } }
    listBoxType = {
     name = "option_list"
-    position = { x = 352 y = 184 }
-    size = { x = 650 y = 510 }
-    spacing = 4
+    position = { x = 370 y = 124 }
+    size = { x = 608 y = 382 }
+    spacing = 0
     scrollbarType = "standardlistbox_slider"
     backGround = ""
     borderSize = { x = 0 y = 0 }
@@ -125,20 +114,167 @@ guiTypes = {
    name = "expansion_header"
    text = "auto_qol_district_expansion_header"
    font = "malgun_goth_24"
-   position = { x = 22 y = 15 }
-   maxWidth = 930
-   maxHeight = 34
+   position = { x = 72 y = 22 }
+   maxWidth = 860
+   maxHeight = 30
+   alwaysTransparent = yes
+  }
+  instantTextBoxType = {
+   name = "expansion_increase"
+   text = "auto_qol_district_expansion_increase"
+   font = "cg_16b"
+   position = { x = 370 y = 140 }
+   maxWidth = 602
+   maxHeight = 36
    alwaysTransparent = yes
   }
   instantTextBoxType = {
    name = "expansion_note"
    text = "auto_qol_district_expansion_note"
    font = "cg_16b"
-   position = { x = 22 y = 66 }
-   maxWidth = 980
-   maxHeight = 30
+   position = { x = 370 y = 244 }
+   maxWidth = 602
+   maxHeight = 36
+   alwaysTransparent = yes
+  }
+  instantTextBoxType = {
+   name = "expansion_warning"
+   text = "auto_qol_district_expansion_warning"
+   font = "cg_16b"
+   position = { x = 370 y = 308 }
+   maxWidth = 602
+   maxHeight = 36
+   alwaysTransparent = yes
+  }
+  instantTextBoxType = {
+   name = "expansion_footer"
+   text = "auto_qol_district_expansion_footer"
+   font = "cg_16b"
+   position = { x = 24 y = 548 }
+   maxWidth = 960
+   maxHeight = 34
    alwaysTransparent = yes
   }
 
+ }
+ containerWindowType = {
+  name = "auto_qol_district_expansion_slot_add_1"
+  size = { width = 172 height = 1 }
+  moveable = no
+  buttonType = {
+   name = "option_button"
+   quadTextureSprite = "GFX_auto_qol_moon_button"
+   position = { x = 0 y = 50 }
+   size = { x = 114 y = 44 }
+   font = "cg_16b"
+   text = "OPTION_TEXT"
+  }
+  overlappingElementsBoxType = { name = "trigger_icons" position = { x = -10000 y = -10000 } size = { x = 0 y = 0 } }
+  overlappingElementsBoxType = { name = "effect_icons" position = { x = -10000 y = -10000 } size = { x = 0 y = 0 } }
+ }
+ containerWindowType = {
+  name = "auto_qol_district_expansion_slot_add_3"
+  size = { width = 236 height = 1 }
+  moveable = no
+  buttonType = {
+   name = "option_button"
+   quadTextureSprite = "GFX_auto_qol_moon_button"
+   position = { x = 122 y = 49 }
+   size = { x = 114 y = 44 }
+   font = "cg_16b"
+   text = "OPTION_TEXT"
+  }
+  overlappingElementsBoxType = { name = "trigger_icons" position = { x = -10000 y = -10000 } size = { x = 0 y = 0 } }
+  overlappingElementsBoxType = { name = "effect_icons" position = { x = -10000 y = -10000 } size = { x = 0 y = 0 } }
+ }
+ containerWindowType = {
+  name = "auto_qol_district_expansion_slot_add_5"
+  size = { width = 358 height = 1 }
+  moveable = no
+  buttonType = {
+   name = "option_button"
+   quadTextureSprite = "GFX_auto_qol_moon_button"
+   position = { x = 244 y = 48 }
+   size = { x = 114 y = 44 }
+   font = "cg_16b"
+   text = "OPTION_TEXT"
+  }
+  overlappingElementsBoxType = { name = "trigger_icons" position = { x = -10000 y = -10000 } size = { x = 0 y = 0 } }
+  overlappingElementsBoxType = { name = "effect_icons" position = { x = -10000 y = -10000 } size = { x = 0 y = 0 } }
+ }
+ containerWindowType = {
+  name = "auto_qol_district_expansion_slot_add_10"
+  size = { width = 480 height = 1 }
+  moveable = no
+  buttonType = {
+   name = "option_button"
+   quadTextureSprite = "GFX_auto_qol_moon_button"
+   position = { x = 366 y = 47 }
+   size = { x = 114 y = 44 }
+   font = "cg_16b"
+   text = "OPTION_TEXT"
+  }
+  overlappingElementsBoxType = { name = "trigger_icons" position = { x = -10000 y = -10000 } size = { x = 0 y = 0 } }
+  overlappingElementsBoxType = { name = "effect_icons" position = { x = -10000 y = -10000 } size = { x = 0 y = 0 } }
+ }
+ containerWindowType = {
+  name = "auto_qol_district_expansion_slot_add_30"
+  size = { width = 602 height = 1 }
+  moveable = no
+  buttonType = {
+   name = "option_button"
+   quadTextureSprite = "GFX_auto_qol_moon_button"
+   position = { x = 488 y = 46 }
+   size = { x = 114 y = 44 }
+   font = "cg_16b"
+   text = "OPTION_TEXT"
+  }
+  overlappingElementsBoxType = { name = "trigger_icons" position = { x = -10000 y = -10000 } size = { x = 0 y = 0 } }
+  overlappingElementsBoxType = { name = "effect_icons" position = { x = -10000 y = -10000 } size = { x = 0 y = 0 } }
+ }
+ containerWindowType = {
+  name = "auto_qol_district_expansion_slot_clear"
+  size = { width = 172 height = 1 }
+  moveable = no
+  buttonType = {
+   name = "option_button"
+   quadTextureSprite = "GFX_auto_qol_moon_quiet"
+   position = { x = 0 y = 257 }
+   size = { x = 138 y = 44 }
+   font = "cg_16b"
+   text = "OPTION_TEXT"
+  }
+  overlappingElementsBoxType = { name = "trigger_icons" position = { x = -10000 y = -10000 } size = { x = 0 y = 0 } }
+  overlappingElementsBoxType = { name = "effect_icons" position = { x = -10000 y = -10000 } size = { x = 0 y = 0 } }
+ }
+ containerWindowType = {
+  name = "auto_qol_district_expansion_slot_apply"
+  size = { width = 452 height = 1 }
+  moveable = no
+  buttonType = {
+   name = "option_button"
+   quadTextureSprite = "GFX_auto_qol_moon_accent"
+   position = { x = 150 y = 256 }
+   size = { x = 302 y = 44 }
+   font = "cg_16b"
+   text = "OPTION_TEXT"
+  }
+  overlappingElementsBoxType = { name = "trigger_icons" position = { x = -10000 y = -10000 } size = { x = 0 y = 0 } }
+  overlappingElementsBoxType = { name = "effect_icons" position = { x = -10000 y = -10000 } size = { x = 0 y = 0 } }
+ }
+ containerWindowType = {
+  name = "auto_qol_district_expansion_slot_close"
+  size = { width = 602 height = 1 }
+  moveable = no
+  buttonType = {
+   name = "option_button"
+   quadTextureSprite = "GFX_auto_qol_moon_quiet"
+   position = { x = 464 y = 255 }
+   size = { x = 138 y = 44 }
+   font = "cg_16b"
+   text = "OPTION_TEXT"
+  }
+  overlappingElementsBoxType = { name = "trigger_icons" position = { x = -10000 y = -10000 } size = { x = 0 y = 0 } }
+  overlappingElementsBoxType = { name = "effect_icons" position = { x = -10000 y = -10000 } size = { x = 0 y = 0 } }
  }
 }

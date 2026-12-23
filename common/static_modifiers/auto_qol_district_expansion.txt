@@ -4,3 +4,6 @@ auto_qol_district_expansion_bonus = {
     district_generator_max_add = 1
     district_farming_max_add = 1
 }
+auto_qol_district_expansion_ark_bonus = {
+    planet_max_districts_add = 1
+}

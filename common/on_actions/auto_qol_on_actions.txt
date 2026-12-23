@@ -12,8 +12,11 @@ on_first_contact_started = {
 	}
 }
 
+on_single_player_save_game_load = { events = { auto_qol_planet_build_menu.2 } }
+
 on_monthly_pulse_country = {
 	events = {
+		auto_qol_planet_build_menu.3
 		auto_qol_assimilation.100 # 持续同化：境内目标物种及后续迁入人口
 		auto_qol_init.1 # 每月兜底安全检查
 		auto_envoy.100 # 每月兜底安全检查并结清当前已遭遇的常规AI首触

@@ -131,6 +131,28 @@ auto_qol_reapply_planet_construction = {
 }
 
 
+# Migrate only once. An explicitly reset terraforming bonus remains zero.
+auto_qol_prepare_terraform_speed = {
+    if = {
+        limit = { NOT = { is_variable_set = qol_custom_terraform_speed } }
+        set_variable = { which = qol_custom_terraform_speed value = 0 }
+        if = {
+            limit = { is_variable_set = qol_custom_planet_build_speed }
+            set_variable = { which = qol_custom_terraform_speed value = qol_custom_planet_build_speed }
+            auto_qol_reapply_planet_build_speed = yes
+        }
+        auto_qol_reapply_terraform_speed = yes
+    }
+}
+
+auto_qol_reapply_terraform_speed = {
+    remove_modifier = qol_custom_terraform_speed_modifier
+    if = {
+        limit = { check_variable = { which = qol_custom_terraform_speed value > 0 } }
+        add_modifier = { modifier = qol_custom_terraform_speed_modifier days = -1 multiplier = qol_custom_terraform_speed }
+    }
+}
+
 auto_qol_reapply_planet_build_speed = {
 	remove_modifier = qol_custom_planet_build_speed_modifier
 	if = {

@@ -2,7 +2,7 @@
 import re
 import unittest
 from pathlib import Path
-from build_smart_council_system import find_matching_brace, strip_comments
+from paradox_script import find_matching_brace, strip_comments
 
 MOD_ROOT = Path(__file__).resolve().parents[1]
 
@@ -55,7 +55,8 @@ class Runtime:
                 variable = next(v for k, o, v in value if k == 'which')
                 _, comparison, target = next(row for row in value if row[0] == 'value')
                 current = self.variables.get(variable, 0)
-                if not (current > self.number(target) if comparison == '>' else current < self.number(target)):
+                expected = self.number(target)
+                if not {'>': current > expected, '<': current < expected, '=': current == expected}[comparison]:
                     return False
         return True
 
@@ -180,6 +181,28 @@ class ConstructionSpeedTests(unittest.TestCase):
             runtime.run(init)
             self.assertEqual(runtime.variables[variable], 37)
 
+    def test_load_and_monthly_hooks_restore_pre_split_bonus_before_menu_changes(self):
+        actions = (MOD_ROOT / "common/on_actions/auto_qol_on_actions.txt").read_text(encoding="utf-8-sig")
+        self.assertRegex(actions,r"on_single_player_save_game_load\s*=\s*\{\s*events\s*=\s*\{\s*auto_qol_planet_build_menu\.2")
+        self.assertRegex(actions,r"on_monthly_pulse_country\s*=\s*\{\s*events\s*=\s*\{\s*auto_qol_planet_build_menu\.3")
+        top = parse(self.events)
+        def event(kind, number):
+            return next(v for k,_,v in top if k == kind and ("id","=",f"auto_qol_planet_build_menu.{number}") in v)
+        get = lambda rows,key: next(v for k,_,v in rows if k==key)
+        countries = get(get(event("event",2),"immediate"),"every_country")
+        monthly = event("country_event",3)
+        self.assertEqual(get(countries,"limit"),get(monthly,"trigger"))
+        for run in ([r for r in countries if r[0]!="limit"],get(monthly,"immediate")):
+            r = self.runtime()
+            r.variables["qol_custom_planet_build_speed"] = 250
+            r.modifiers["external_tech"] = {"terraform_speed_mult":.25}
+            self.assertTrue(r.condition(get(countries,"limit")))
+            r.run(run)
+            self.assertFalse(r.condition(get(countries,"limit")))
+            r.run(self.option("planet_build","reset"))
+            self.assertEqual(r.modifiers["qol_custom_terraform_speed_modifier"],{"terraform_speed_mult":2.5})
+            self.assertEqual(r.modifiers["external_tech"],{"terraform_speed_mult":.25})
+
     def test_planet_combined_speed_and_jobs_output_are_independent(self):
         for amount in (10,25,50,100,200):
             runtime = self.runtime()
@@ -191,7 +214,6 @@ class ConstructionSpeedTests(unittest.TestCase):
             self.assertEqual(runtime.modifiers[build], {
                 'planet_building_build_speed_mult':2,
                 'planet_clear_blocker_speed_mult':2,
-                'terraform_speed_mult':2,
                 'planet_colony_development_speed_mult':2,
             })
             self.assertEqual(runtime.modifiers[jobs], {'planet_jobs_produces_mult':amount/100})

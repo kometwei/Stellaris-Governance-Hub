@@ -65,11 +65,14 @@ qol_custom_planet_construction_modifier = {
 qol_custom_planet_build_speed_modifier = {
 	planet_building_build_speed_mult = 0.01
 	planet_clear_blocker_speed_mult = 0.01
-	terraform_speed_mult = 0.01
 	planet_colony_development_speed_mult = 0.01
 }
 
 # 1单位 = +1%
+qol_custom_terraform_speed_modifier = {
+	terraform_speed_mult = 0.01
+}
+
 qol_custom_planet_jobs_speed_modifier = {
 	planet_jobs_produces_mult = 0.01
 }

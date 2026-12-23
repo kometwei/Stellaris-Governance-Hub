@@ -1082,6 +1082,27 @@ country_event = {
 }
 
 
+# Restore the split bonus on single-player load, or via the country pulse in multiplayer.
+event = {
+    id = auto_qol_planet_build_menu.2
+    hide_window = yes
+    is_triggered_only = yes
+    immediate = {
+        every_country = {
+            limit = { is_ai = no is_variable_set = qol_custom_planet_build_speed NOT = { is_variable_set = qol_custom_terraform_speed } }
+            auto_qol_prepare_terraform_speed = yes
+        }
+    }
+}
+
+country_event = {
+    id = auto_qol_planet_build_menu.3
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = { is_ai = no is_variable_set = qol_custom_planet_build_speed NOT = { is_variable_set = qol_custom_terraform_speed } }
+    immediate = { auto_qol_prepare_terraform_speed = yes }
+}
+
 # 星球建设速度：每单位为一个百分点
 country_event = {
 	id = auto_qol_planet_build_menu.1
@@ -1096,7 +1117,13 @@ country_event = {
 			limit = { NOT = { is_variable_set = qol_custom_planet_build_speed } }
 			set_variable = { which = qol_custom_planet_build_speed value = 0 }
 		}
-	auto_qol_reapply_planet_build_speed = yes
+		auto_qol_prepare_terraform_speed = yes
+		auto_qol_reapply_planet_build_speed = yes
+	}
+
+	option = {
+		name = "auto_qol_fleet_menu.go_terraform_speed"
+		country_event = { id = auto_qol_military.3 }
 	}
 
 	option = {

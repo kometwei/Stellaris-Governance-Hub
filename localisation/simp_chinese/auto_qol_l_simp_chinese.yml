@@ -8818,6 +8818,9 @@ tr_node_blocked_tr_adaptability_homura:0 "£trigger_no£ §R【安全熔断已�
  auto_qol_ship_build_speed.sub_50:0 "- 50% 舰船建造速度加成"
  auto_qol_ship_build_speed.sub_100:0 "- 100% 舰船建造速度加成"
  auto_qol_ship_build_speed.sub_200:0 "- 200% 舰船建造速度加成"
+ qol_custom_terraform_speed_modifier:0 "环境改造速度"
+ qol_custom_terraform_speed_modifier_desc:0 "星政中枢提供的独立环境改造速度加成。"
+ auto_qol_fleet_menu.go_terraform_speed:0 "前往星球与经济，单独调节环境改造速度"
  auto_qol_ship_build_speed.sub_500:0 "- 500% 舰船建造速度加成"
 
  auto_qol_starbase_module_speed.add_1000:0 "+ 1000% 基地建设速度加成"
@@ -8846,9 +8849,9 @@ tr_node_blocked_tr_adaptability_homura:0 "£trigger_no£ §R【安全熔断已�
  auto_qol_planet_construction.sub_5:0 "- 5 星球同时施工名额"
 
  auto_qol_fleet_menu.go_planet_build_speed:0 "【调节星球建设与开发速度】 进入加成增减菜单"
- auto_qol_fleet_menu.go_planet_build_speed_tt:0 "同一个加成同时提高星球基础设施施工（建筑新建、升级及区划等）、障碍清理、环境改造和殖民地发展速度（殖民船登陆后至殖民地成立）。"
+ auto_qol_fleet_menu.go_planet_build_speed_tt:0 "同一个加成同时提高星球基础设施施工（建筑新建、升级及区划等）、障碍清理和殖民地发展速度（殖民船登陆后至殖民地成立）。"
  auto_qol_planet_build_menu.1.name:0 "星球建设与开发速度调节"
- auto_qol_planet_build_menu.1.desc:0 "§E本菜单额外星球建设与开发速度加成§!：§G+[Root.qol_custom_planet_build_speed]%§!\n\n同一个加成同时提高星球基础设施施工（建筑新建、升级及区划等）、障碍清理、环境改造和殖民地发展速度（殖民船登陆后至殖民地成立）。\n仅对使用菜单的玩家国家生效。按百分点累加，可与科技、传统等其他来源叠加；扣减最低为0，清零只撤销本菜单加成。\n本项不改变同时施工名额或建造费用；没有其他加成时，+100%为两倍速度。"
+ auto_qol_planet_build_menu.1.desc:0 "§E本菜单额外星球建设与开发速度加成§!：§G+[Root.qol_custom_planet_build_speed]%§!\n\n同一个加成同时提高星球基础设施施工（建筑新建、升级及区划等）、障碍清理和殖民地发展速度（殖民船登陆后至殖民地成立）。\n仅对使用菜单的玩家国家生效。按百分点累加，可与科技、传统等其他来源叠加；扣减最低为0，清零只撤销本菜单加成。\n本项不改变同时施工名额或建造费用；没有其他加成时，+100%为两倍速度。"
  auto_qol_planet_build_speed.reset:0 "§R清零自定义星球建设与开发速度加成§!"
  auto_qol_planet_build_speed.back:0 "返回军备与建设控制台"
  qol_custom_planet_build_speed_modifier:0 "星球建设与开发速度"

@@ -1,4 +1,4 @@
-"""Check GUI routing and preserve the existing council assignment semantics."""
+"""Check leader management GUI routing and retained effects."""
 import re
 import unittest
 from pathlib import Path
@@ -23,7 +23,7 @@ class CouncilGuiTests(unittest.TestCase):
         cls.events = {value(v, "id"): v for k, _, v in parse(cls.files["events/auto_qol_council_gui_events.txt"]) if k == "country_event"}
         cls.buttons = dict((k, v) for k, _, v in parse(cls.files["common/button_effects/auto_qol_council_gui_buttons.txt"]))
 
-    def test_every_workflow_preserves_candidate_scopes_guards_and_effects(self):
+    def test_every_workflow_preserves_guards_and_effects(self):
         raw = {value(v, "id"): v for k, _, v in parse(clone_events(ROOT)) if k == "country_event"}
         def destinations(rows):
             result = []
@@ -50,7 +50,7 @@ class CouncilGuiTests(unittest.TestCase):
                 self.assertTrue(page_ids)
                 for page_id in page_ids:
                     page = self.events[page_id]
-                    self.assertFalse(any(k == "immediate" for k, _, _ in page), "Layout paging must not regenerate leader targets")
+                    self.assertFalse(any(k == "immediate" for k, _, _ in page))
                     self.assertEqual(value(page, "custom_gui"), "auto_qol_council_window")
                     self.assertEqual(value(page, "title"), value(original, "title"))
                     self.assertEqual(value(page, "desc"), value(original, "desc"))
@@ -64,11 +64,11 @@ class CouncilGuiTests(unittest.TestCase):
         window = next(v for k, _, v in types if value(v, "name") == "auto_qol_council_window")
         message = next(v for k, _, v in window if k == "instantTextBoxType" and value(v, "name") == "alien_message")
         self.assertEqual(value(message, "scrollbarType"), "standardtext_slider")
-        self.assertEqual(value(message, "maxHeight"), "230")
+        self.assertEqual(value(message, "maxHeight"), "220")
         native = next(v for k, _, v in window if k == "containerWindowType" and value(v, "name") == "EVENT_DIPLO")
         listing = value(native, "listBoxType")
         self.assertEqual(value(listing, "scrollbarType"), "standardlistbox_slider")
-        self.assertEqual(value(value(listing, "size"), "y"), "524")
+        self.assertEqual(value(value(listing, "size"), "y"), "456")
         heading = next(v for k, _, v in window if k == "instantTextBoxType" and value(v, "name") == "council_gui_title")
         title = next(v for k, _, v in native if k == "instantTextBoxType" and value(v, "name") == "action_title")
         self.assertLessEqual(int(value(value(heading, "position"), "y")) + int(value(heading, "maxHeight")) + 16,
@@ -76,7 +76,7 @@ class CouncilGuiTests(unittest.TestCase):
         self.assertLessEqual(int(value(value(title, "position"), "y")) + int(value(title, "maxHeight")) + 16,
                              int(value(value(listing, "position"), "y")))
         close = next(v for k, _, v in window if k == "buttonType" and value(v, "name") == "close")
-        self.assertEqual(value(close, "quadTextureSprite"), "GFX_main_close_button")
+        self.assertEqual(value(close, "quadTextureSprite"), "GFX_auto_qol_moon_close")
         self.assertEqual(value(close, "orientation"), "upper_right")
         option = next(v for k, _, v in types if value(v, "name") == "auto_qol_council_option")
         self.assertLessEqual(int(value(value(option, "size"), "width")), 986)
@@ -118,6 +118,18 @@ class CouncilGuiTests(unittest.TestCase):
             if path.suffix == ".yml":
                 self.assertTrue(path.read_bytes().startswith(b"\xef\xbb\xbf"))
                 self.assertFalse(path.read_bytes().startswith(b"\xef\xbb\xbf" * 2))
+
+    def test_leader_management_has_no_assignment_routes_or_effects(self):
+        self.assertEqual(
+            [event_id for event_id, _ in visible_events(ROOT)],
+            ["auto_qol_council_menu.1", "auto_qol_council_pool.1"],
+        )
+        paths = (ROOT / "events").glob("auto_qol_council*.txt")
+        for path in paths:
+            self.assertNotRegex(
+                path.read_text(encoding="utf-8-sig"),
+                r"auto_qol_council_(?:gui_)?assign|unlock_council_slots|set_council_position",
+            )
 
 
 if __name__ == "__main__":

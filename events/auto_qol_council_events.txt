@@ -41,7 +41,7 @@ country_event = {
 }
 
 # ========================================================
-# 帝国政务内阁席位助手主界面 (安全精炼版，绝无 288 选项 UI 崩溃)
+# 旧版领袖管理菜单
 # ========================================================
 country_event = {
 	id = auto_qol_council_menu.1
@@ -49,13 +49,6 @@ country_event = {
 	desc = "auto_qol_council_menu.1.desc"
 	picture = GFX_evt_throne_room
 	is_triggered_only = yes
-
-	# 1. 核心席位点名指派中枢 (突破 6 席位限制)
-	option = {
-		name = "auto_qol_council_menu.manual_assign"
-		custom_tooltip = "auto_qol_council_menu.manual_assign_tt"
-		country_event = { id = auto_qol_council_assign.1 }
-	}
 
 	# 2. 待选领袖招募池精简与大扫除
 	option = {

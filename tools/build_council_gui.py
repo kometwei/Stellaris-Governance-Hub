@@ -1,45 +1,38 @@
-"""Build a council/leader GUI from the existing, validated event workflows.
-
-Clone visible events with separate IDs; keep localisation, candidate scopes,
-triggers and effects intact. Legacy menus remain available independently.
-"""
+"""Build the leader management GUI and its legacy menu routes."""
 from pathlib import Path
 import re
 
-from build_military_gui import SHELL, button, text_box
-from build_smart_council_system import find_matching_brace
+from build_military_gui import text_box
+from bonus_layout import control
+from moon_dashboard import window as dashboard_shell, LIST_Y as DASHBOARD_LIST_Y, LIST_HEIGHT as DASHBOARD_LIST_HEIGHT
+from paradox_script import find_matching_brace
 from native_dashboard_footer import transform_events, transform_gui
-from console_theme import dashboard_panels
 
 ROOT = Path(__file__).resolve().parents[1]
-STEMS = ("auto_qol_council_menu", "auto_qol_council_pool", "auto_qol_council_assign")
-DASHBOARD_LIST_Y = 184
-DASHBOARD_LIST_HEIGHT = 510
+STEMS = ("auto_qol_council_menu", "auto_qol_council_pool")
 
 
 def visible_events(root):
-    paths = [root / "events/auto_qol_council_events.txt"]
-    paths += sorted((root / "events").glob("auto_qol_council_assign_*_events.txt"))
+    path = root / "events/auto_qol_council_events.txt"
     found = []
-    for path in paths:
-        text = path.read_text(encoding="utf-8-sig")
-        cursor = 0
-        while match := re.search(r"\bcountry_event\s*=\s*\{", text[cursor:]):
-            start = cursor + match.start()
-            opening = text.index("{", start)
-            end = find_matching_brace(text, opening)
-            if end < 0:
-                raise ValueError(f"Unbalanced event: {path}")
-            block = text[start:end + 1]
-            if re.search(r"(?m)^\s*title\s*=", block):
-                event_id = re.search(r"(?m)^\s*id\s*=\s*(\w+\.\d+)", block)[1]
-                found.append((event_id, block))
-            cursor = end + 1
+    text = path.read_text(encoding="utf-8-sig")
+    cursor = 0
+    while match := re.search(r"\bcountry_event\s*=\s*\{", text[cursor:]):
+        start = cursor + match.start()
+        opening = text.index("{", start)
+        end = find_matching_brace(text, opening)
+        if end < 0:
+            raise ValueError(f"Unbalanced event: {path}")
+        block = text[start:end + 1]
+        if re.search(r"(?m)^\s*title\s*=", block):
+            event_id = re.search(r"(?m)^\s*id\s*=\s*(\w+\.\d+)", block)[1]
+            found.append((event_id, block))
+        cursor = end + 1
     if not found:
-        raise ValueError("No council workflow events found")
+        raise ValueError("No leader management events found")
     ids = [event_id for event_id, _ in found]
     if len(set(ids)) != len(ids):
-        raise ValueError("Duplicate source council event IDs")
+        raise ValueError("Duplicate leader management event IDs")
     return found
 
 
@@ -63,8 +56,7 @@ country_event = {
 }
 ''')
     for _, block in source:
-        # Only event routing changes; localisation and saved leader targets retain
-        # their original keys. Never do a global namespace string replacement.
+        # Remap event routes while preserving localisation and on-action IDs.
         block = re.sub(r"\bid\s*=\s*(\w+\.\d+)", lambda m: "id = " + routes.get(m[1], m[1]), block)
         block = block.replace('desc = "auto_qol_council_menu.1.desc"', 'desc = "auto_qol_council_gui_intro"')
         opening = block.index("{") + 1
@@ -79,36 +71,24 @@ country_event = {
     return "\n".join(output)
 
 
-def dashboard_shell(prefix):
-    gui = SHELL.replace("auto_qol_military_option", "auto_qol_council_option").replace("auto_qol_military_window", "auto_qol_council_window")
-    gui = gui.replace("width = 290 height = 30", "width = 630 height = 34")
-    gui = gui.replace("x = 290 y = 28", "x = 630 y = 32")
-    # Preserve all native bindings, especially the required text/list scrollbars.
-    gui = gui.replace('name = "alien_message"\n   font = "cg_16b"\n   position = { x = -10000 y = -10000 }\n   maxWidth = 465\n   maxHeight = 220',
-                      'name = "alien_message"\n   font = "cg_16b"\n   position = { x = 22 y = 112 }\n   maxWidth = 300\n   maxHeight = 230')
-    gui = gui.replace('name = "action_title" font = "malgun_goth_24" position = { x = -10000 y = -10000 }',
-                      'name = "action_title" font = "malgun_goth_24" position = { x = 352 y = 116 } maxWidth = 630 maxHeight = 52')
-    gui = gui.replace("x = 700 y = 630", f"x = 352 y = {DASHBOARD_LIST_Y}").replace("x = 300 y = 70", f"x = 650 y = {DASHBOARD_LIST_HEIGHT}")
-    return dashboard_panels(gui).replace("auto_qol_council_option", prefix + "_option").replace("auto_qol_council_window", prefix + "_window")
-
-
 def generate(root=ROOT):
     root = Path(root)
-    gui = dashboard_shell("auto_qol_council")
-    content = text_box("council_gui_title", "auto_qol_council_gui_title", 22, 15, 930, 30, "malgun_goth_24")
-    content += text_box("council_gui_settings", "auto_qol_council_gui_settings", 22, 370, 300)
-    content += text_box("council_gui_maintenance", "auto_qol_council_gui_maintenance", 22, 484, 300)
+    gui = dashboard_shell("auto_qol_council", leader=True)
+    content = text_box("council_gui_title", "auto_qol_council_gui_title", 72, 22, 860, 30, "malgun_goth_24")
+    content += text_box("council_gui_settings", "auto_qol_council_gui_settings", 34, 330, 288)
+    content += text_box("council_gui_maintenance", "auto_qol_council_gui_maintenance", 370, 322, 602)
+    content += text_box("maintenance_note", "auto_qol_council_gui_maintenance_note", 370, 424, 598, 64)
     loc = {
-        "title": "星政中枢 · 内阁与领袖",
-        "open": "内阁与领袖",
-        "intro": "选择内阁职位或管理领袖池。",
-        "note": "右侧选择职位与领袖，左侧查看说明并管理设置。",
+        "title": "星政中枢 · 领袖管理",
+        "open": "领袖管理",
+        "intro": "内阁专注\\n内阁成员经验获取 +50%\\n领袖维护费 -25%\\n\\n领袖池优化\\n最多保留 10 名待招募候选。关闭后恢复自然刷新，不影响已雇佣的领袖。",
         "settings": "日常设置",
         "maintenance": "维护工具",
-        "buff_on": "£trigger_yes£ §G【已开启】§! 内阁专注",
-        "buff_off": "§L【已关闭】内阁专注§!",
-        "pool_on": "£trigger_yes£ §G【已开启】§! 领袖池优化",
-        "pool_off": "§L【已关闭】领袖池优化§!",
+        "maintenance_note": "裁剪只影响待招募候选。修复会解除旧版名额限制，招募池为空时会请求补充。",
+        "buff_on": "内阁专注    已开启",
+        "buff_off": "内阁专注    已关闭",
+        "pool_on": "领袖池优化    已开启",
+        "pool_off": "领袖池优化    已关闭",
         "trim": "裁剪超额候选（保留 10 人）",
         "repair": "修复压制／补充空领袖池",
         "home": "返回星政中枢首页",
@@ -125,7 +105,8 @@ def generate(root=ROOT):
 
     def action(suffix, condition, effect, y, tooltip):
         name = "auto_qol_council_gui_" + suffix
-        content_piece = button(name, name, 22, y, 300, name)
+        x = {"trim": 370, "repair": 678}.get(suffix, 34)
+        content_piece = control(name, name, x, y, 288 if x == 34 else 294, 40, "accent" if suffix.endswith("_on") else "button")
         definitions.append(f'''{name} = {{
  potential = {{ from = {{ is_ai = no {condition} }} }}
  allow = {{ from = {{ is_ai = no {condition} }} }}
@@ -137,12 +118,12 @@ def generate(root=ROOT):
 ''')
         return content_piece
 
-    content += action("buff_on", "has_modifier = auto_qol_council_buff", "remove_modifier = auto_qol_council_buff", 405, "buff_tt")
-    content += action("buff_off", "NOT = { has_modifier = auto_qol_council_buff }", "add_modifier = { modifier = auto_qol_council_buff days = -1 }", 405, "buff_tt")
-    content += action("pool_on", "has_country_flag = leader_pool_opt_enabled", "remove_country_flag = leader_pool_opt_enabled auto_qol_repair_leader_pool = yes", 445, "pool_tt")
-    content += action("pool_off", "NOT = { has_country_flag = leader_pool_opt_enabled }", "set_country_flag = leader_pool_opt_enabled auto_qol_repair_leader_pool = yes auto_qol_trim_leader_pool_to_10 = yes", 445, "pool_tt")
-    content += action("trim", "", "auto_qol_repair_leader_pool = yes auto_qol_trim_leader_pool_to_10 = yes", 514, "trim_tt")
-    content += action("repair", "", "auto_qol_repair_leader_pool = yes", 554, "repair_tt")
+    content += action("buff_on", "has_modifier = auto_qol_council_buff", "remove_modifier = auto_qol_council_buff", 368, "buff_tt")
+    content += action("buff_off", "NOT = { has_modifier = auto_qol_council_buff }", "add_modifier = { modifier = auto_qol_council_buff days = -1 }", 368, "buff_tt")
+    content += action("pool_on", "has_country_flag = leader_pool_opt_enabled", "remove_country_flag = leader_pool_opt_enabled auto_qol_repair_leader_pool = yes", 420, "pool_tt")
+    content += action("pool_off", "NOT = { has_country_flag = leader_pool_opt_enabled }", "set_country_flag = leader_pool_opt_enabled auto_qol_repair_leader_pool = yes auto_qol_trim_leader_pool_to_10 = yes", 420, "pool_tt")
+    content += action("trim", "", "auto_qol_repair_leader_pool = yes auto_qol_trim_leader_pool_to_10 = yes", 364, "trim_tt")
+    content += action("repair", "", "auto_qol_repair_leader_pool = yes", 364, "repair_tt")
     return {
         "interface/auto_qol_council_manager.gui": transform_gui(gui.replace("@CONTENT@", content), "auto_qol_council_gui", DASHBOARD_LIST_Y, DASHBOARD_LIST_HEIGHT),
         "common/button_effects/auto_qol_council_gui_buttons.txt": "# Generated by tools/build_council_gui.py\n" + "\n".join(definitions),
@@ -161,4 +142,4 @@ def build(root=ROOT):
 
 if __name__ == "__main__":
     build()
-    print("Generated council/leader GUI, with independent legacy workflows preserved.")
+    print("Generated leader management GUI.")

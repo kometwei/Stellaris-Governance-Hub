@@ -31,7 +31,6 @@ country_event = {
 			auto_qol_trim_leader_pool_to_10 = yes
 		}
 
-		# 内阁结构只在玩家明确点击内阁修复/指派时修改，避免打开菜单时与原版内阁刷新撞车。
 	}
 }
 
@@ -52,7 +51,6 @@ country_event = {
 			remove_country_flag = auto_envoy_enabled
 		}
 
-		# 不在打开菜单时自动修改内阁结构；原版内阁面板可能同时刷新同一批数据。
 	}
 
 	# 1. 自动指派特使：开启状态下显示的按钮
@@ -126,13 +124,13 @@ country_event = {
 		country_event = { id = auto_qol_fleet_menu.1 }
 	}
 
-	# 内阁与领袖独立 GUI，原有事件菜单仍保留。
+	# 领袖管理独立 GUI。
 	option = {
 		name = "auto_qol_council_gui_open"
 		hidden_effect = { country_event = { id = auto_qol_council_gui.1 } }
 	}
 
-	# 4. 进入内阁席位与领袖指派助手子菜单
+	# 4. 进入旧版领袖管理菜单
 	option = {
 		name = "auto_qol_menu.council_menu"
 		custom_tooltip = "auto_qol_menu.council_menu_tt"

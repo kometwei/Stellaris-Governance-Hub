@@ -1,0 +1,41 @@
+triggered_opinion_aqd_flat = {
+ trigger = {
+  OR = { is_country_type = default AND = { OR = { is_country_type = fallen_empire is_country_type = awakened_fallen_empire } from = { has_country_flag = aqd_include_fallen } } }
+  from = { is_ai = no }
+  from = { is_variable_set = aqd_flat NOT = { check_variable = { which = aqd_flat value = 0 } } }
+  NOT = { is_same_value = from }
+  has_communications = from
+ }
+ opinion = {
+  base = 0
+  modifier = { always = yes add = from.value:aqd_flat_value }
+ }
+}
+
+triggered_opinion_aqd_earned = {
+ trigger = {
+  OR = { is_country_type = default AND = { OR = { is_country_type = fallen_empire is_country_type = awakened_fallen_empire } from = { has_country_flag = aqd_include_fallen } } }
+  from = { is_ai = no }
+  is_variable_set = aqd_earned@from NOT = { check_variable = { which = aqd_earned@from value = 0 } }
+  NOT = { is_same_value = from }
+  has_communications = from
+ }
+ opinion = {
+  base = 0
+  modifier = { always = yes add = value:aqd_earned_value }
+ }
+}
+
+triggered_opinion_aqd_personal = {
+ trigger = {
+  OR = { is_country_type = default OR = { is_country_type = fallen_empire is_country_type = awakened_fallen_empire } }
+  from = { is_ai = no }
+  is_variable_set = aqd_personal@from NOT = { check_variable = { which = aqd_personal@from value = 0 } }
+  NOT = { is_same_value = from }
+  has_communications = from
+ }
+ opinion = {
+  base = 0
+  modifier = { always = yes add = value:aqd_personal_value }
+ }
+}

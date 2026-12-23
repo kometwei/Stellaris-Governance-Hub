@@ -1,0 +1,67 @@
+aqr_energy_monthly_modifier = {
+ country_base_energy_produces_add = 1
+}
+
+aqr_minerals_monthly_modifier = {
+ country_base_minerals_produces_add = 1
+}
+
+aqr_food_monthly_modifier = {
+ country_base_food_produces_add = 1
+}
+
+aqr_alloys_monthly_modifier = {
+ country_base_alloys_produces_add = 1
+}
+
+aqr_consumer_goods_monthly_modifier = {
+ country_base_consumer_goods_produces_add = 1
+}
+
+aqr_trade_monthly_modifier = {
+ country_base_trade_produces_add = 1
+}
+
+aqr_unity_monthly_modifier = {
+ country_base_unity_produces_add = 1
+}
+
+aqr_influence_monthly_modifier = {
+ country_base_influence_produces_add = 1
+}
+
+aqr_volatile_motes_monthly_modifier = {
+ country_base_volatile_motes_produces_add = 1
+}
+
+aqr_exotic_gases_monthly_modifier = {
+ country_base_exotic_gases_produces_add = 1
+}
+
+aqr_rare_crystals_monthly_modifier = {
+ country_base_rare_crystals_produces_add = 1
+}
+
+aqr_minor_artifacts_monthly_modifier = {
+ country_base_minor_artifacts_produces_add = 1
+}
+
+aqr_sr_dark_matter_monthly_modifier = {
+ country_base_sr_dark_matter_produces_add = 1
+}
+
+aqr_sr_zro_monthly_modifier = {
+ country_base_sr_zro_produces_add = 1
+}
+
+aqr_sr_living_metal_monthly_modifier = {
+ country_base_sr_living_metal_produces_add = 1
+}
+
+aqr_nanites_monthly_modifier = {
+ country_base_nanites_produces_add = 1
+}
+
+aqr_astral_threads_monthly_modifier = {
+ country_base_astral_threads_produces_add = 1
+}

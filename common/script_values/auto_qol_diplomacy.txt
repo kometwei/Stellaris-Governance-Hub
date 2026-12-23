@@ -1,0 +1,5 @@
+aqd_flat_value = { base = 0 modifier = { is_variable_set = aqd_flat add = aqd_flat } }
+
+aqd_earned_value = { base = 0 modifier = { is_variable_set = aqd_earned@from add = aqd_earned@from } }
+
+aqd_personal_value = { base = 0 modifier = { is_variable_set = aqd_personal@from add = aqd_personal@from } }

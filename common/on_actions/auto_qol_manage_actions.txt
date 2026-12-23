@@ -1,0 +1,1 @@
+on_monthly_pulse_country = { events = { auto_qol_manage.900 auto_qol_manage.901 } }

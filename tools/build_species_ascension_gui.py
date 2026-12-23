@@ -62,8 +62,8 @@ def generate(root=ROOT):
     result = {}
     for feature, title, note in FEATURES:
         prefix = "auto_qol_" + feature + "_gui"
-        shell = dashboard_shell(prefix).replace("maxHeight = 230", "maxHeight = 450")
-        content = text_box("feature_header", prefix + "_header", 22, 15, 930, 30, "malgun_goth_24")
+        shell = dashboard_shell(prefix)
+        content = text_box("feature_header", prefix + "_header", 72, 22, 860, 30, "malgun_goth_24")
         loc = {
             "header": "星政中枢 · " + title,
             "note": "右侧单击操作；左侧查看当前状态与说明。",

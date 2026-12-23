@@ -5,7 +5,7 @@ visible events; only the original entry wrapper runs candidate/roster setup.
 This preserves local leader targets when turning a layout page.
 """
 import re
-from build_smart_council_system import find_matching_brace
+from paradox_script import find_matching_brace
 
 PAGE_SIZE = 12
 REMOVED_OPTIONS = {
@@ -117,7 +117,7 @@ def transform_events(script, prefix, page_namespace):
             header = header.replace(immediate, "", 1)
         trigger = next(top_blocks(header, "trigger"), None)
         guard = body(trigger) if trigger else "is_ai = no"
-        chunks = [choices] if content_rows(choices) <= PAGE_SIZE else [choices[i:i + PAGE_SIZE] for i in range(0, len(choices), PAGE_SIZE)]
+        chunks = [choices] if prefix == "auto_qol_hub" or content_rows(choices) <= PAGE_SIZE else [choices[i:i + PAGE_SIZE] for i in range(0, len(choices), PAGE_SIZE)]
         pages = [(f"{page_namespace}.{page_number + i}", chunk) for i, chunk in enumerate(chunks)]
         page_number += len(pages)
         output += f'''country_event = {{
@@ -147,30 +147,16 @@ def transform_events(script, prefix, page_namespace):
 
 
 def transform_gui(gui, prefix, list_y, list_height):
-    gui = gui.replace("width = 630 height = 34", "width = 986 height = 34")
-    gui = gui.replace("position = { x = 0 y = 0 }", "position = { x = 330 y = 0 }", 1)
-    gui = gui.replace(f"x = 352 y = {list_y}", f"x = 22 y = {list_y}")
-    gui = gui.replace(f"x = 650 y = {list_height}", f"x = 986 y = {708 - list_y}")
-    gui = gui.replace('spacing = 2\n    scrollbarType = "standardlistbox_slider"', 'spacing = 0\n    scrollbarType = "standardlistbox_slider"')
+    from bonus_layout import option_template
+    from moon_dashboard import FOOTER_Y
+
+    if FOOTER_Y + 38 > list_y + list_height:
+        raise ValueError("Native footer falls outside the option list")
     templates = ""
-    for count, width, stride in ((2, 300, 330), (4, 235, 247)):
+    for count, width, stride in ((2, 300, 316), (4, 228, 244)):
+        left = (968 - width - (count-1)*stride)//2
         for slot in range(count):
-            templates += f'''
- containerWindowType = {{
-  name = "{prefix}_nav{count}_{slot}"
-  position = {{ x = 0 y = 0 }}
-  size = {{ width = 986 height = 0 }}
-  moveable = no
-  buttonType = {{
-   name = "option_button"
-   quadTextureSprite = "GFX_button_light"
-   position = {{ x = {slot * stride + (165 if count == 2 else 0)} y = {668 - list_y} }}
-   size = {{ x = {width} y = 32 }}
-   font = "cg_16b"
-   text = "OPTION_TEXT"
-  }}
-  overlappingElementsBoxType = {{ name = "trigger_icons" position = {{ x = -10000 y = -10000 }} size = {{ x = 0 y = 0 }} }}
-  overlappingElementsBoxType = {{ name = "effect_icons" position = {{ x = -10000 y = -10000 }} size = {{ x = 0 y = 0 }} }}
- }}
-'''
+            style = "accent" if slot == count-2 else "quiet"
+            templates += option_template(f"{prefix}_nav{count}_{slot}", left+slot*stride,
+                                         FOOTER_Y-list_y-slot, width, 38, style, 1)
     return gui[:gui.rfind("}")] + templates + "}\n"

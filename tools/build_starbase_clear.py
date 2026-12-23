@@ -9,7 +9,7 @@ import re
 
 from paths import GAME_INSTALL_DIR
 from build_megastructure_office import field
-from build_smart_council_system import find_matching_brace
+from paradox_script import find_matching_brace
 from build_council_gui import dashboard_shell, DASHBOARD_LIST_Y, DASHBOARD_LIST_HEIGHT
 from build_military_gui import text_box
 from native_dashboard_footer import transform_events, transform_gui
@@ -352,8 +352,8 @@ country_event = {{
                     option('confirm', f'{PREFIX}_execute = yes country_event = {{ id = {PREFIX}.4 }}', 'has_country_flag = aqsc_ready') + option('cancel', f'country_event = {{ id = {PREFIX}.2 }}'))
     result_desc = f'desc = {{ trigger = {{ has_country_flag = aqsc_done }} text = "{PREFIX}_success" }}\ndesc = {{ trigger = {{ NOT = {{ has_country_flag = aqsc_done }} }} text = "{PREFIX}_failed" }}'
     script += event(4, result_desc, '', refresh + back)
-    content = text_box('clear_header', PREFIX + '_title', 22, 15, 930, 30, 'malgun_goth_24')
-    shell = dashboard_shell(PREFIX).replace('maxHeight = 230', 'maxHeight = 450').replace('@CONTENT@', content)
+    content = text_box('clear_header', PREFIX + '_title', 72, 22, 860, 30, 'malgun_goth_24')
+    shell = dashboard_shell(PREFIX).replace('@CONTENT@', content)
     report = {'version': '0.2.5', 'known': known, 'protected': protected, 'forceable': force_catalog, 'excluded_mod_overrides': {k: sorted(v) for k, v in excluded.items()},
               'normal_ship_sizes': SIZES, 'count_limit': COUNT_LIMIT}
     return {

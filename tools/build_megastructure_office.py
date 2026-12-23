@@ -9,7 +9,7 @@ import json
 import re
 
 from paths import GAME_INSTALL_DIR
-from build_smart_council_system import find_matching_brace
+from paradox_script import find_matching_brace
 from native_dashboard_footer import top_blocks, body, transform_events, transform_gui
 from build_council_gui import dashboard_shell, DASHBOARD_LIST_Y, DASHBOARD_LIST_HEIGHT
 from build_military_gui import text_box
@@ -288,8 +288,8 @@ def generate(root=ROOT, game=GAME_INSTALL_DIR, active_dirs=()):
                     option('confirm', 'set_country_flag = aqm_execute\nauto_qol_mega_scan = yes\n' + f'country_event = {{ id = {PREFIX}.3 }}',
                            'check_variable = { which = aqm_ready value > 0 }') + refresh + back)
     script += event(3, 'result', '', refresh + back)
-    content = text_box('mega_header', PREFIX + '_title', 22, 15, 930, 30, 'malgun_goth_24')
-    shell = dashboard_shell(PREFIX).replace('maxHeight = 230', 'maxHeight = 450').replace('@CONTENT@', content)
+    content = text_box('mega_header', PREFIX + '_title', 72, 22, 860, 30, 'malgun_goth_24')
+    shell = dashboard_shell(PREFIX).replace('@CONTENT@', content)
     report = {'families': len(FAMILIES), 'edges': [[i, s, t] for i, s, t, _ in edges],
               'excluded_overrides_or_branches': skipped, 'base_build_cap': float(base),
               'sources': {path.name: hashlib.sha256(path.read_bytes()).hexdigest()

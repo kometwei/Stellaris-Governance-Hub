@@ -2,11 +2,13 @@
 
 The option-level custom_gui field is present in CWTools events.cwt and installed
 mods use option templates whose buttons extend beyond their entry containers.
-Zero-height navigation entries precede the body, keeping footer positions stable
+One-pixel navigation entries precede the body, keeping footer positions stable
 while the body fits without scrolling. Hit testing and lifecycle still need QA.
 """
 from pathlib import Path
 import argparse
+import shutil
+from moon_blue import ASSETS
 
 from build_council_gui import dashboard_shell, DASHBOARD_LIST_Y, DASHBOARD_LIST_HEIGHT
 from build_military_gui import text_box
@@ -17,15 +19,8 @@ PREFIX = "auto_qol_native_footer_probe"
 
 def generate():
     shell = dashboard_shell(PREFIX)
-    # The native list must cover the full footer width; otherwise its clipping
-    # rectangle would hide a navigation button extending left of the body column.
-    shell = shell.replace("width = 630 height = 34", "width = 986 height = 34")
-    shell = shell.replace("position = { x = 0 y = 0 }", "position = { x = 330 y = 0 }", 1)
-    shell = shell.replace(f"x = 352 y = {DASHBOARD_LIST_Y}", f"x = 22 y = {DASHBOARD_LIST_Y}")
-    shell = shell.replace(f"x = 650 y = {DASHBOARD_LIST_HEIGHT}", f"x = 986 y = {708 - DASHBOARD_LIST_Y}")
-    shell = shell.replace('spacing = 2\n    scrollbarType = "standardlistbox_slider"', 'spacing = 0\n    scrollbarType = "standardlistbox_slider"')
-    content = text_box("probe_header", PREFIX + "_header", 22, 15, 930, 30, "malgun_goth_24")
-    content += text_box("probe_note", PREFIX + "_note", 22, 60, 980, 30)
+    content = text_box("probe_header", PREFIX + "_header", 72, 20, 860, 30, "malgun_goth_24")
+    content += text_box("probe_note", PREFIX + "_note", 34, 350, 282, 30)
     shell = shell.replace("@CONTENT@", content)
     templates = ""
     for slot, x in enumerate((0, 330, 660)):
@@ -33,12 +28,12 @@ def generate():
  containerWindowType = {{
   name = "{PREFIX}_nav_{slot}"
   position = {{ x = 0 y = 0 }}
-  size = {{ width = 986 height = 0 }}
+  size = {{ width = 968 height = 1 }}
   moveable = no
   buttonType = {{
    name = "option_button"
-   quadTextureSprite = "GFX_button_light"
-   position = {{ x = {x} y = {668 - DASHBOARD_LIST_Y} }}
+   quadTextureSprite = "GFX_auto_qol_moon_button"
+   position = {{ x = {x} y = {538 - DASHBOARD_LIST_Y - slot} }}
    size = {{ x = 300 y = 32 }}
    font = "cg_16b"
    text = "OPTION_TEXT"
@@ -104,6 +99,11 @@ def build(root):
     root = Path(root).resolve()
     if ROOT != root and ROOT not in root.parents:
         raise ValueError("The isolated probe must stay within this repository")
+    for relative in ASSETS:
+        path = root / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if path != ROOT / relative:
+            shutil.copyfile(ROOT / relative, path)
     for relative, content in generate().items():
         path = root / relative
         path.parent.mkdir(parents=True, exist_ok=True)

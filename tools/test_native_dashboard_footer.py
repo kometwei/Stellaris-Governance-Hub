@@ -97,15 +97,15 @@ country_event = {
             rectangles = []
             for slot in range(count):
                 template = next(v for k, _, v in types if value(v, "name") == f"test_footer_nav{count}_{slot}")
-                self.assertEqual(value(value(template, "size"), "height"), "0")
+                self.assertEqual(value(value(template, "size"), "height"), "1")
                 btn = value(template, "buttonType")
                 pos = {k:int(v) for k, _, v in value(btn, "position")}
                 size = {k:int(v) for k, _, v in value(btn, "size")}
-                self.assertEqual(DASHBOARD_LIST_Y + pos["y"], 668)
-                self.assertLessEqual(pos["x"] + size["x"], 986)
+                self.assertEqual(DASHBOARD_LIST_Y + pos["y"] + slot, 538)
+                self.assertLessEqual(pos["x"] + size["x"], 968)
                 for x, w in rectangles: self.assertGreaterEqual(pos["x"], x + w + 8)
                 rectangles.append((pos["x"], size["x"]))
-        self.assertLess(DASHBOARD_LIST_Y + PAGE_SIZE * 34, 606)
+        self.assertLess(DASHBOARD_LIST_Y + 4 + PAGE_SIZE * 32, 514)
         self.assertNotIn('"invisible_horizontal_slider"', gui)
         for _, _, template in types:
             if not isinstance(template, list): continue

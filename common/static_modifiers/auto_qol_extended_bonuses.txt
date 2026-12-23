@@ -1,0 +1,468 @@
+qol_custom_research_modifier = {
+ all_technology_research_speed = 0.01
+}
+
+qol_custom_research_negative_modifier = {
+ all_technology_research_speed = -0.01
+}
+
+qol_custom_alternatives_modifier = {
+ num_tech_alternatives_add = 1
+}
+
+qol_custom_survey_modifier = {
+ science_ship_survey_speed = 0.01
+}
+
+qol_custom_survey_negative_modifier = {
+ science_ship_survey_speed = -0.01
+}
+
+qol_custom_anomaly_modifier = {
+ ship_anomaly_research_speed_mult = 0.01
+}
+
+qol_custom_anomaly_negative_modifier = {
+ ship_anomaly_research_speed_mult = -0.01
+}
+
+qol_custom_archaeology_modifier = {
+ ship_archaeological_site_excavation_speed_mult = 0.01
+}
+
+qol_custom_archaeology_negative_modifier = {
+ ship_archaeological_site_excavation_speed_mult = -0.01
+}
+
+qol_custom_rift_modifier = {
+ country_astral_rift_speed_mult = 0.01
+}
+
+qol_custom_rift_negative_modifier = {
+ country_astral_rift_speed_mult = -0.01
+}
+
+qol_custom_size_relief_modifier = {
+ empire_size_penalty_mult = -0.01
+}
+
+qol_custom_edict_fund_modifier = {
+ country_edict_fund_add = 1
+}
+
+qol_custom_agenda_modifier = {
+ council_agenda_progress_speed = 0.01
+}
+
+qol_custom_agenda_negative_modifier = {
+ council_agenda_progress_speed = -0.01
+}
+
+qol_custom_leader_slots_modifier = {
+ country_scientist_cap_add = 1
+ country_commander_cap_add = 1
+ country_official_cap_add = 1
+}
+
+qol_custom_leader_xp_modifier = {
+ species_leader_exp_gain = 0.01
+}
+
+qol_custom_leader_xp_negative_modifier = {
+ species_leader_exp_gain = -0.01
+}
+
+qol_custom_influence_modifier = {
+ country_base_influence_produces_add = 1
+}
+
+qol_custom_base_slots_modifier = {
+ country_starbase_capacity_add = 1
+}
+
+qol_custom_shipyard_slots_modifier = {
+ starbase_shipyard_capacity_add = 1
+}
+
+qol_custom_sublight_modifier = {
+ ship_speed_mult = 0.01
+}
+
+qol_custom_sublight_negative_modifier = {
+ ship_speed_mult = -0.01
+}
+
+qol_custom_jump_relief_modifier = {
+ ship_jumpdrive_cooldown_mult = -0.01
+}
+
+qol_custom_upkeep_relief_modifier = {
+ ships_upkeep_mult = -0.01
+}
+
+qol_custom_upkeep_relief_negative_modifier = {
+ ships_upkeep_mult = 0.01
+}
+
+qol_custom_platform_slots_modifier = {
+ starbase_defense_platform_capacity_add = 1
+}
+
+qol_custom_growth_modifier = {
+ logistic_growth_mult = 0.01
+}
+
+qol_custom_growth_negative_modifier = {
+ logistic_growth_mult = -0.01
+}
+
+qol_custom_assembly_modifier = {
+ planet_pop_assembly_mult = 0.01
+}
+
+qol_custom_assembly_negative_modifier = {
+ planet_pop_assembly_mult = -0.01
+}
+
+qol_custom_stability_modifier = {
+ planet_stability_add = 1
+}
+
+qol_custom_stability_negative_modifier = {
+ planet_stability_add = -1
+}
+
+qol_custom_habitability_modifier = {
+ pop_environment_tolerance = 0.01
+}
+
+qol_custom_habitability_negative_modifier = {
+ pop_environment_tolerance = -0.01
+}
+
+qol_custom_storage_modifier = {
+ country_resource_max_add = 1
+}
+
+qol_custom_mining_stations_modifier = {
+ station_gatherers_produces_mult = 0.01
+}
+
+qol_custom_mining_stations_negative_modifier = {
+ station_gatherers_produces_mult = -0.01
+}
+
+qol_custom_research_stations_modifier = {
+ station_researchers_produces_mult = 0.01
+}
+
+qol_custom_research_stations_negative_modifier = {
+ station_researchers_produces_mult = -0.01
+}
+
+qol_custom_envoys_modifier = {
+ envoys_add = 1
+}
+
+qol_custom_weight_modifier = {
+ diplo_weight_mult = 0.01
+}
+
+qol_custom_weight_negative_modifier = {
+ diplo_weight_mult = -0.01
+}
+
+qol_custom_relations_modifier = {
+ envoy_improve_relations_mult = 0.01
+}
+
+qol_custom_relations_negative_modifier = {
+ envoy_improve_relations_mult = -0.01
+}
+
+qol_custom_harm_modifier = {
+ envoy_harm_relations_mult = 0.01
+}
+
+qol_custom_harm_negative_modifier = {
+ envoy_harm_relations_mult = -0.01
+}
+
+qol_custom_trust_modifier = {
+ country_trust_growth = 0.01
+}
+
+qol_custom_trust_negative_modifier = {
+ country_trust_growth = -0.01
+}
+
+qol_custom_contact_modifier = {
+ first_contact_speed_mult = 0.01
+}
+
+qol_custom_contact_negative_modifier = {
+ first_contact_speed_mult = -0.01
+}
+
+qol_custom_intelligence_modifier = {
+ intel_encryption_add = 1
+ intel_decryption_add = 1
+}
+
+qol_custom_trade_modifier = {
+ planet_jobs_trade_produces_mult = 0.01
+}
+
+qol_custom_trade_negative_modifier = {
+ planet_jobs_trade_produces_mult = -0.01
+}
+
+qol_custom_market_modifier = {
+ country_trade_fee = -0.01
+}
+
+qol_custom_unity_jobs_modifier = {
+ planet_jobs_unity_produces_mult = 0.01
+}
+
+qol_custom_unity_jobs_negative_modifier = {
+ planet_jobs_unity_produces_mult = -0.01
+}
+
+qol_custom_monthly_unity_modifier = {
+ country_base_unity_produces_add = 1
+}
+
+qol_custom_traditions_modifier = {
+ tradition_cost_mult = -0.01
+}
+
+qol_custom_traditions_negative_modifier = {
+ tradition_cost_mult = 0.01
+}
+
+qol_custom_edicts_modifier = {
+ edicts_upkeep_mult = -0.01
+}
+
+qol_custom_edicts_negative_modifier = {
+ edicts_upkeep_mult = 0.01
+}
+
+qol_custom_lifespan_modifier = {
+ leader_lifespan_add = 1
+}
+
+qol_custom_initial_skill_modifier = {
+ leader_initial_skill = 1
+}
+
+qol_custom_choices_modifier = {
+ leader_trait_selection_options_add = 1
+}
+
+qol_custom_negative_modifier = {
+ negative_traits_country = -1
+}
+
+qol_custom_recruit_modifier = {
+ leaders_cost_mult = -0.01
+}
+
+qol_custom_recruit_negative_modifier = {
+ leaders_cost_mult = 0.01
+}
+
+qol_custom_leader_cost_modifier = {
+ leaders_upkeep_mult = -0.01
+}
+
+qol_custom_leader_cost_negative_modifier = {
+ leaders_upkeep_mult = 0.01
+}
+
+qol_custom_housing_modifier = {
+ planet_housing_mult = 0.01
+}
+
+qol_custom_housing_negative_modifier = {
+ planet_housing_mult = -0.01
+}
+
+qol_custom_amenities_modifier = {
+ planet_amenities_mult = 0.01
+ planet_amenities_no_happiness_mult = 0.01
+}
+
+qol_custom_amenities_negative_modifier = {
+ planet_amenities_mult = -0.01
+ planet_amenities_no_happiness_mult = -0.01
+}
+
+qol_custom_crime_modifier = {
+ planet_crime_add = -1
+ planet_crime_no_happiness_add = -1
+}
+
+qol_custom_happiness_modifier = {
+ pop_happiness = 0.01
+}
+
+qol_custom_happiness_negative_modifier = {
+ pop_happiness = -0.01
+}
+
+qol_custom_migration_modifier = {
+ planet_resettlement_unemployed_mult = 0.01
+}
+
+qol_custom_migration_negative_modifier = {
+ planet_resettlement_unemployed_mult = -0.01
+}
+
+qol_custom_destination_modifier = {
+ planet_resettlement_unemployed_destination_mult = 0.01
+}
+
+qol_custom_destination_negative_modifier = {
+ planet_resettlement_unemployed_destination_mult = -0.01
+}
+
+qol_custom_refugees_modifier = {
+ refugee_attraction = 0.01
+}
+
+qol_custom_refugees_negative_modifier = {
+ refugee_attraction = -0.01
+}
+
+qol_custom_resettle_modifier = {
+ country_resettlement_cost_mult = -0.01
+}
+
+qol_custom_resettle_negative_modifier = {
+ country_resettlement_cost_mult = 0.01
+}
+
+qol_custom_building_cost_modifier = {
+ planet_buildings_cost_mult = -0.01
+}
+
+qol_custom_building_cost_negative_modifier = {
+ planet_buildings_cost_mult = 0.01
+}
+
+qol_custom_building_upkeep_modifier = {
+ planet_buildings_upkeep_mult = -0.01
+}
+
+qol_custom_building_upkeep_negative_modifier = {
+ planet_buildings_upkeep_mult = 0.01
+}
+
+qol_custom_district_cost_modifier = {
+ planet_districts_cost_mult = -0.01
+}
+
+qol_custom_district_cost_negative_modifier = {
+ planet_districts_cost_mult = 0.01
+}
+
+qol_custom_district_upkeep_modifier = {
+ planet_districts_upkeep_mult = -0.01
+}
+
+qol_custom_district_upkeep_negative_modifier = {
+ planet_districts_upkeep_mult = 0.01
+}
+
+qol_custom_station_cost_modifier = {
+ stations_cost_mult = -0.01
+}
+
+qol_custom_station_cost_negative_modifier = {
+ stations_cost_mult = 0.01
+}
+
+qol_custom_base_cost_modifier = {
+ starbase_upgrade_cost_mult = -0.01
+}
+
+qol_custom_base_cost_negative_modifier = {
+ starbase_upgrade_cost_mult = 0.01
+}
+
+qol_custom_ark_harvest_modifier = {
+ arkship_harvest_resources_produces_mult = 0.01
+}
+
+qol_custom_ark_harvest_negative_modifier = {
+ arkship_harvest_resources_produces_mult = -0.01
+}
+
+qol_custom_nomad_contract_modifier = {
+ nomadic_contract_value_mult = 0.01
+}
+
+qol_custom_nomad_contract_negative_modifier = {
+ nomadic_contract_value_mult = -0.01
+}
+
+qol_custom_logistics_limit_modifier = {
+ nomadic_constructor_limit_add = 1
+}
+
+qol_custom_logistics_cargo_modifier = {
+ shipsize_nomads_constructor_stockpile_capacity_mult = 0.01
+ shipsize_nomads_engineer_vessel_stockpile_capacity_mult = 0.01
+}
+
+qol_custom_ark_speed_modifier = {
+ megastructure_civilian_arkship_megastructure_build_speed_mult = 0.01
+ megastructure_science_arkship_megastructure_build_speed_mult = 0.01
+ megastructure_military_arkship_megastructure_build_speed_mult = 0.01
+}
+
+qol_custom_ark_speed_negative_modifier = {
+ megastructure_civilian_arkship_megastructure_build_speed_mult = -0.01
+ megastructure_science_arkship_megastructure_build_speed_mult = -0.01
+ megastructure_military_arkship_megastructure_build_speed_mult = -0.01
+}
+
+qol_custom_ark_upgrade_modifier = {
+ starbase_arkship_upgrades_cost_mult = -0.01
+}
+
+qol_custom_ark_upgrade_negative_modifier = {
+ starbase_arkship_upgrades_cost_mult = 0.01
+}
+
+qol_custom_waystation_cost_modifier = {
+ megastructures_waystations_cost_mult = -0.01
+ starbase_waystations_cost_mult = -0.01
+ starbase_waystations_modules_cost_mult = -0.01
+}
+
+qol_custom_waystation_cost_negative_modifier = {
+ megastructures_waystations_cost_mult = 0.01
+ starbase_waystations_cost_mult = 0.01
+ starbase_waystations_modules_cost_mult = 0.01
+}
+
+qol_custom_waystation_upkeep_modifier = {
+ starbase_waystations_upkeep_mult = -0.01
+ starbase_waystations_modules_upkeep_mult = -0.01
+}
+
+qol_custom_waystation_upkeep_negative_modifier = {
+ starbase_waystations_upkeep_mult = 0.01
+ starbase_waystations_modules_upkeep_mult = 0.01
+}
+
+qol_ark_hull_discount = {
+ starbase_upgrade_cost_mult = -0.01
+}
+
+qol_ark_hull_surcharge = {
+ starbase_upgrade_cost_mult = 0.01
+}

@@ -2,7 +2,7 @@
 from pathlib import Path
 import re
 from paths import GAME_INSTALL_DIR
-from build_smart_council_system import strip_comments, find_matching_brace
+from paradox_script import strip_comments, find_matching_brace
 
 RELATIVE = "common/static_modifiers/auto_qol_automation_ratio_modifiers.txt"
 # These represent population states or forced/special assignments, not normal work.

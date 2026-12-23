@@ -1,0 +1,183 @@
+auto_qol_policy_science_on = {
+ potential = { from = { is_ai = no NOT = { has_modifier = auto_qol_policy_science_modifier } } }
+ allow = { from = { is_ai = no NOT = { has_modifier = auto_qol_policy_science_modifier }  } }
+ effect = {
+  custom_tooltip = "auto_qol_policy_on_tt"
+  hidden_effect = { from = { auto_qol_policy_science_apply = yes auto_qol_policy_recount = yes } }
+ }
+}
+
+auto_qol_policy_science_off = {
+ potential = { from = { is_ai = no has_modifier = auto_qol_policy_science_modifier } }
+ allow = { from = { is_ai = no has_modifier = auto_qol_policy_science_modifier  } }
+ effect = {
+  custom_tooltip = "auto_qol_policy_off_tt"
+  hidden_effect = { from = { remove_modifier = auto_qol_policy_science_modifier auto_qol_policy_recount = yes } }
+ }
+}
+
+auto_qol_policy_science_minus = {
+ potential = { from = { is_ai = no  } }
+ allow = { from = { is_ai = no  check_variable = { which = auto_qol_policy_science_level value > 1 } } }
+ effect = {
+  custom_tooltip = "auto_qol_policy_level_tt"
+  hidden_effect = { from = { if = {
+    limit = { check_variable = { which = auto_qol_policy_science_level value > 1 } }
+    subtract_variable = { which = auto_qol_policy_science_level value = 1 }
+    auto_qol_policy_science_preview = yes
+    if = { limit = { has_modifier = auto_qol_policy_science_modifier } auto_qol_policy_science_apply = yes }
+   } } }
+ }
+}
+
+auto_qol_policy_science_plus = {
+ potential = { from = { is_ai = no  } }
+ allow = { from = { is_ai = no  check_variable = { which = auto_qol_policy_science_level value < 10 } } }
+ effect = {
+  custom_tooltip = "auto_qol_policy_level_tt"
+  hidden_effect = { from = { if = {
+    limit = { check_variable = { which = auto_qol_policy_science_level value < 10 } }
+    change_variable = { which = auto_qol_policy_science_level value = 1 }
+    auto_qol_policy_science_preview = yes
+    if = { limit = { has_modifier = auto_qol_policy_science_modifier } auto_qol_policy_science_apply = yes }
+   } } }
+ }
+}
+
+auto_qol_policy_industry_on = {
+ potential = { from = { is_ai = no NOT = { has_modifier = auto_qol_policy_industry_modifier } } }
+ allow = { from = { is_ai = no NOT = { has_modifier = auto_qol_policy_industry_modifier }  } }
+ effect = {
+  custom_tooltip = "auto_qol_policy_on_tt"
+  hidden_effect = { from = { auto_qol_policy_industry_apply = yes auto_qol_policy_recount = yes } }
+ }
+}
+
+auto_qol_policy_industry_off = {
+ potential = { from = { is_ai = no has_modifier = auto_qol_policy_industry_modifier } }
+ allow = { from = { is_ai = no has_modifier = auto_qol_policy_industry_modifier  } }
+ effect = {
+  custom_tooltip = "auto_qol_policy_off_tt"
+  hidden_effect = { from = { remove_modifier = auto_qol_policy_industry_modifier auto_qol_policy_recount = yes } }
+ }
+}
+
+auto_qol_policy_industry_minus = {
+ potential = { from = { is_ai = no  } }
+ allow = { from = { is_ai = no  check_variable = { which = auto_qol_policy_industry_level value > 1 } } }
+ effect = {
+  custom_tooltip = "auto_qol_policy_level_tt"
+  hidden_effect = { from = { if = {
+    limit = { check_variable = { which = auto_qol_policy_industry_level value > 1 } }
+    subtract_variable = { which = auto_qol_policy_industry_level value = 1 }
+    auto_qol_policy_industry_preview = yes
+    if = { limit = { has_modifier = auto_qol_policy_industry_modifier } auto_qol_policy_industry_apply = yes }
+   } } }
+ }
+}
+
+auto_qol_policy_industry_plus = {
+ potential = { from = { is_ai = no  } }
+ allow = { from = { is_ai = no  check_variable = { which = auto_qol_policy_industry_level value < 10 } } }
+ effect = {
+  custom_tooltip = "auto_qol_policy_level_tt"
+  hidden_effect = { from = { if = {
+    limit = { check_variable = { which = auto_qol_policy_industry_level value < 10 } }
+    change_variable = { which = auto_qol_policy_industry_level value = 1 }
+    auto_qol_policy_industry_preview = yes
+    if = { limit = { has_modifier = auto_qol_policy_industry_modifier } auto_qol_policy_industry_apply = yes }
+   } } }
+ }
+}
+
+auto_qol_policy_expansion_on = {
+ potential = { from = { is_ai = no NOT = { has_modifier = auto_qol_policy_expansion_modifier } } }
+ allow = { from = { is_ai = no NOT = { has_modifier = auto_qol_policy_expansion_modifier }  } }
+ effect = {
+  custom_tooltip = "auto_qol_policy_on_tt"
+  hidden_effect = { from = { auto_qol_policy_expansion_apply = yes auto_qol_policy_recount = yes } }
+ }
+}
+
+auto_qol_policy_expansion_off = {
+ potential = { from = { is_ai = no has_modifier = auto_qol_policy_expansion_modifier } }
+ allow = { from = { is_ai = no has_modifier = auto_qol_policy_expansion_modifier  } }
+ effect = {
+  custom_tooltip = "auto_qol_policy_off_tt"
+  hidden_effect = { from = { remove_modifier = auto_qol_policy_expansion_modifier auto_qol_policy_recount = yes } }
+ }
+}
+
+auto_qol_policy_expansion_minus = {
+ potential = { from = { is_ai = no  } }
+ allow = { from = { is_ai = no  check_variable = { which = auto_qol_policy_expansion_level value > 1 } } }
+ effect = {
+  custom_tooltip = "auto_qol_policy_level_tt"
+  hidden_effect = { from = { if = {
+    limit = { check_variable = { which = auto_qol_policy_expansion_level value > 1 } }
+    subtract_variable = { which = auto_qol_policy_expansion_level value = 1 }
+    auto_qol_policy_expansion_preview = yes
+    if = { limit = { has_modifier = auto_qol_policy_expansion_modifier } auto_qol_policy_expansion_apply = yes }
+   } } }
+ }
+}
+
+auto_qol_policy_expansion_plus = {
+ potential = { from = { is_ai = no  } }
+ allow = { from = { is_ai = no  check_variable = { which = auto_qol_policy_expansion_level value < 10 } } }
+ effect = {
+  custom_tooltip = "auto_qol_policy_level_tt"
+  hidden_effect = { from = { if = {
+    limit = { check_variable = { which = auto_qol_policy_expansion_level value < 10 } }
+    change_variable = { which = auto_qol_policy_expansion_level value = 1 }
+    auto_qol_policy_expansion_preview = yes
+    if = { limit = { has_modifier = auto_qol_policy_expansion_modifier } auto_qol_policy_expansion_apply = yes }
+   } } }
+ }
+}
+
+auto_qol_policy_population_on = {
+ potential = { from = { is_ai = no NOT = { has_modifier = auto_qol_policy_population_modifier } } }
+ allow = { from = { is_ai = no NOT = { has_modifier = auto_qol_policy_population_modifier }  } }
+ effect = {
+  custom_tooltip = "auto_qol_policy_on_tt"
+  hidden_effect = { from = { auto_qol_policy_population_apply = yes auto_qol_policy_recount = yes } }
+ }
+}
+
+auto_qol_policy_population_off = {
+ potential = { from = { is_ai = no has_modifier = auto_qol_policy_population_modifier } }
+ allow = { from = { is_ai = no has_modifier = auto_qol_policy_population_modifier  } }
+ effect = {
+  custom_tooltip = "auto_qol_policy_off_tt"
+  hidden_effect = { from = { remove_modifier = auto_qol_policy_population_modifier auto_qol_policy_recount = yes } }
+ }
+}
+
+auto_qol_policy_population_minus = {
+ potential = { from = { is_ai = no  } }
+ allow = { from = { is_ai = no  check_variable = { which = auto_qol_policy_population_level value > 1 } } }
+ effect = {
+  custom_tooltip = "auto_qol_policy_level_tt"
+  hidden_effect = { from = { if = {
+    limit = { check_variable = { which = auto_qol_policy_population_level value > 1 } }
+    subtract_variable = { which = auto_qol_policy_population_level value = 1 }
+    auto_qol_policy_population_preview = yes
+    if = { limit = { has_modifier = auto_qol_policy_population_modifier } auto_qol_policy_population_apply = yes }
+   } } }
+ }
+}
+
+auto_qol_policy_population_plus = {
+ potential = { from = { is_ai = no  } }
+ allow = { from = { is_ai = no  check_variable = { which = auto_qol_policy_population_level value < 10 } } }
+ effect = {
+  custom_tooltip = "auto_qol_policy_level_tt"
+  hidden_effect = { from = { if = {
+    limit = { check_variable = { which = auto_qol_policy_population_level value < 10 } }
+    change_variable = { which = auto_qol_policy_population_level value = 1 }
+    auto_qol_policy_population_preview = yes
+    if = { limit = { has_modifier = auto_qol_policy_population_modifier } auto_qol_policy_population_apply = yes }
+   } } }
+ }
+}

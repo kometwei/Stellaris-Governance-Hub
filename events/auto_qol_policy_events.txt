@@ -1,0 +1,15 @@
+namespace = auto_qol_policy
+country_event = {
+ id = auto_qol_policy.1
+ diplomatic = yes
+ custom_gui = "auto_qol_policy_window"
+ custom_gui_option = "auto_qol_policy_option"
+ title = "auto_qol_policy_open"
+ desc = "auto_qol_policy_hint"
+ is_triggered_only = yes
+ trigger = { is_ai = no }
+ immediate = { auto_qol_policy_prepare = yes }
+ option = { name = "auto_qol_policy_bonus" hidden_effect = { country_event = { id = auto_qol_military.1 } } }
+ option = { name = "auto_qol_policy_home" hidden_effect = { country_event = { id = auto_qol_menu.1 } } }
+ option = { name = "auto_qol_policy_close" default_hide_option = yes }
+}

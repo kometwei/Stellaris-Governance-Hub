@@ -1,0 +1,75 @@
+auto_qol_policy_science_preview = {
+ set_variable = { which = auto_qol_policy_science_value_0 value = auto_qol_policy_science_level }
+ multiply_variable = { which = auto_qol_policy_science_value_0 value = 10 }
+ set_variable = { which = auto_qol_policy_science_value_1 value = auto_qol_policy_science_level }
+ multiply_variable = { which = auto_qol_policy_science_value_1 value = 25 }
+ set_variable = { which = auto_qol_policy_science_value_2 value = auto_qol_policy_science_level }
+ multiply_variable = { which = auto_qol_policy_science_value_2 value = 25 }
+}
+
+auto_qol_policy_science_apply = {
+ remove_modifier = auto_qol_policy_science_modifier
+ add_modifier = { modifier = auto_qol_policy_science_modifier days = -1 multiplier = auto_qol_policy_science_level }
+}
+
+auto_qol_policy_industry_preview = {
+ set_variable = { which = auto_qol_policy_industry_value_0 value = auto_qol_policy_industry_level }
+ multiply_variable = { which = auto_qol_policy_industry_value_0 value = 10 }
+ set_variable = { which = auto_qol_policy_industry_value_1 value = auto_qol_policy_industry_level }
+ multiply_variable = { which = auto_qol_policy_industry_value_1 value = 10 }
+ set_variable = { which = auto_qol_policy_industry_value_2 value = auto_qol_policy_industry_level }
+ multiply_variable = { which = auto_qol_policy_industry_value_2 value = 15 }
+}
+
+auto_qol_policy_industry_apply = {
+ remove_modifier = auto_qol_policy_industry_modifier
+ add_modifier = { modifier = auto_qol_policy_industry_modifier days = -1 multiplier = auto_qol_policy_industry_level }
+}
+
+auto_qol_policy_expansion_preview = {
+ set_variable = { which = auto_qol_policy_expansion_value_0 value = auto_qol_policy_expansion_level }
+ multiply_variable = { which = auto_qol_policy_expansion_value_0 value = 1 }
+ set_variable = { which = auto_qol_policy_expansion_value_1 value = auto_qol_policy_expansion_level }
+ multiply_variable = { which = auto_qol_policy_expansion_value_1 value = 2 }
+ set_variable = { which = auto_qol_policy_expansion_value_2 value = auto_qol_policy_expansion_level }
+ multiply_variable = { which = auto_qol_policy_expansion_value_2 value = 25 }
+}
+
+auto_qol_policy_expansion_apply = {
+ remove_modifier = auto_qol_policy_expansion_modifier
+ add_modifier = { modifier = auto_qol_policy_expansion_modifier days = -1 multiplier = auto_qol_policy_expansion_level }
+}
+
+auto_qol_policy_population_preview = {
+ set_variable = { which = auto_qol_policy_population_value_0 value = auto_qol_policy_population_level }
+ multiply_variable = { which = auto_qol_policy_population_value_0 value = 10 }
+ set_variable = { which = auto_qol_policy_population_value_1 value = auto_qol_policy_population_level }
+ multiply_variable = { which = auto_qol_policy_population_value_1 value = 10 }
+ set_variable = { which = auto_qol_policy_population_value_2 value = auto_qol_policy_population_level }
+ multiply_variable = { which = auto_qol_policy_population_value_2 value = 5 }
+}
+
+auto_qol_policy_population_apply = {
+ remove_modifier = auto_qol_policy_population_modifier
+ add_modifier = { modifier = auto_qol_policy_population_modifier days = -1 multiplier = auto_qol_policy_population_level }
+}
+
+auto_qol_policy_recount = {
+ set_variable = { which = auto_qol_policy_count value = 0 }
+ if = { limit = { has_modifier = auto_qol_policy_science_modifier } change_variable = { which = auto_qol_policy_count value = 1 } }
+ if = { limit = { has_modifier = auto_qol_policy_industry_modifier } change_variable = { which = auto_qol_policy_count value = 1 } }
+ if = { limit = { has_modifier = auto_qol_policy_expansion_modifier } change_variable = { which = auto_qol_policy_count value = 1 } }
+ if = { limit = { has_modifier = auto_qol_policy_population_modifier } change_variable = { which = auto_qol_policy_count value = 1 } }
+}
+
+auto_qol_policy_prepare = {
+ if = { limit = { NOT = { is_variable_set = auto_qol_policy_science_level } } set_variable = { which = auto_qol_policy_science_level value = 1 } }
+ auto_qol_policy_science_preview = yes
+ if = { limit = { NOT = { is_variable_set = auto_qol_policy_industry_level } } set_variable = { which = auto_qol_policy_industry_level value = 1 } }
+ auto_qol_policy_industry_preview = yes
+ if = { limit = { NOT = { is_variable_set = auto_qol_policy_expansion_level } } set_variable = { which = auto_qol_policy_expansion_level value = 1 } }
+ auto_qol_policy_expansion_preview = yes
+ if = { limit = { NOT = { is_variable_set = auto_qol_policy_population_level } } set_variable = { which = auto_qol_policy_population_level value = 1 } }
+ auto_qol_policy_population_preview = yes
+ auto_qol_policy_recount = yes
+}

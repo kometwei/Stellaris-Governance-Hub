@@ -16,8 +16,7 @@ country_event = {
 			remove_country_flag = auto_envoy_enabled
 		}
 
-		# 不在打开菜单时自动修改内阁结构；原版内阁面板可能同时刷新同一批数据。
-	
+
 if = {
  limit = { always = yes }
  country_event = { id = auto_qol_hub_native_page.1 }
@@ -36,9 +35,6 @@ country_event = {
  trigger = { is_ai = no }
 
 
- 
-
- 
 
 
 
@@ -47,13 +43,47 @@ country_event = {
 
 
 
- 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 option = {
  name = "auto_qol_hub_close"
  custom_gui = "auto_qol_hub_close_button"
  default_hide_option = yes
 }
+option = {
+ custom_gui = "auto_qol_hub_side_0"
+  name = "auto_qol_hub_resources"
+  hidden_effect = { country_event = { id = auto_qol_manage.1 } }
+ }
+option = {
+ custom_gui = "auto_qol_hub_side_1"
+  name = "auto_qol_hub_automation"
+  hidden_effect = { country_event = { id = auto_qol_manage.30 } }
+ }
+option = {
+ custom_gui = "auto_qol_hub_side_2"
+  name = "auto_qol_hub_training"
+  hidden_effect = { country_event = { id = auto_qol_manage.40 } }
+ }
+option = {
+ custom_gui = "auto_qol_hub_side_3"
+  name = "auto_qol_hub_diplomacy"
+  hidden_effect = { country_event = { id = auto_qol_manage.600 } }
+ }
 option = {
  custom_gui = "auto_qol_hub_card_0"
  custom_tooltip = "auto_qol_hub_summary_0"
@@ -94,14 +124,10 @@ option = {
 	}
 option = {
  custom_gui = "auto_qol_hub_card_6"
-		name = "auto_qol_menu.planet_ascension_10"
-		custom_tooltip = "auto_qol_menu.planet_ascension_10_tt"
-		trigger = { is_ai = no }
-		hidden_effect = {
-			auto_qol_ascend_owned_colonies_to_10 = yes
-			country_event = { id = auto_qol_hub.1 }
-		}
-	}
+ custom_tooltip = "auto_qol_hub_summary_6"
+  name = "auto_qol_hub_planets"
+  hidden_effect = { country_event = { id = auto_qol_manage.20 } }
+ }
 option = {
  custom_gui = "auto_qol_hub_card_7"
 		name = "auto_qol_menu.psionic_bundle_ready"
@@ -152,6 +178,12 @@ option = {
 	}
 option = {
  custom_gui = "auto_qol_hub_card_8"
+ custom_tooltip = "auto_qol_hub_summary_8"
+  name = "auto_qol_policy_open"
+  hidden_effect = { country_event = { id = auto_qol_policy.1 } }
+ }
+option = {
+ custom_gui = "auto_qol_hub_card_9"
 		name = "auto_qol_menu.tradition_menu"
 		custom_tooltip = "auto_qol_menu.tradition_menu_tt"
 		country_event = { id = tradition_unlock_menu.1 }

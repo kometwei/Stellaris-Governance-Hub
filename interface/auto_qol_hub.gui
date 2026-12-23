@@ -1,12 +1,13 @@
 guiTypes = {
  containerWindowType = {
   name = "auto_qol_hub_option"
-  size = { width = 986 height = 34 }
+  size = { width = 572 height = 48 }
+  moveable = no
   buttonType = {
    name = "option_button"
-   quadTextureSprite = "GFX_button_light"
-   position = { x = 330 y = 0 }
-   size = { x = 630 y = 32 }
+   quadTextureSprite = "GFX_auto_qol_moon_button"
+   position = { x = 204 y = 0 }
+   size = { x = 368 y = 44 }
    font = "cg_16b"
    text = "OPTION_TEXT"
   }
@@ -18,26 +19,26 @@ guiTypes = {
   orientation = center
   origo = center
   moveable = yes
-  size = { width = 880 height = 560 }
-  background = { name = "background" quadTextureSprite = "GFX_auto_qol_console" }
+  size = { width = 1008 height = 596 }
+  background = { name = "background" quadTextureSprite = "GFX_auto_qol_moon_base" }
+  iconType = { name = "orbit" spriteType = "GFX_auto_qol_moon_rail" position = { x = 12 y = 12 } }
   containerWindowType = {
-   name = "console_header"
-   position = { x = 12 y = 8 }
-   size = { width = 856 height = 64 }
-   background = { name = "background" quadTextureSprite = "GFX_auto_qol_panel" }
+   name = "construction"
+   position = { x = 228 y = 76 }
+   size = { width = 368 height = 456 }
+   background = { name = "background" quadTextureSprite = "GFX_auto_qol_moon_card" }
   }
   containerWindowType = {
-   name = "console_footer"
-   position = { x = 12 y = 488 }
-   size = { width = 856 height = 60 }
-   background = { name = "background" quadTextureSprite = "GFX_auto_qol_panel" }
+   name = "governance"
+   position = { x = 612 y = 76 }
+   size = { width = 368 height = 456 }
+   background = { name = "background" quadTextureSprite = "GFX_auto_qol_moon_card" }
   }
-
   buttonType = {
    name = "close"
-   quadTextureSprite = "GFX_main_close_button"
+   quadTextureSprite = "GFX_auto_qol_moon_close"
    orientation = upper_right
-   position = { x = -57 y = 14 }
+   position = { x = -56 y = 16 }
    shortcut = "ESCAPE"
    clicksound = "back_click"
   }
@@ -51,8 +52,8 @@ guiTypes = {
    name = "alien_message"
    font = "cg_16b"
    position = { x = -10000 y = -10000 }
-   maxWidth = 300
-   maxHeight = 230
+   maxWidth = 465
+   maxHeight = 220
    format = left
    scrollbarType = "standardtext_slider"
   }
@@ -97,12 +98,12 @@ guiTypes = {
   containerWindowType = {
    name = "EVENT_DIPLO"
    position = { x = 0 y = 0 }
-   instantTextBoxType = { name = "action_title" font = "malgun_goth_24" position = { x = -10000 y = -10000 } maxWidth = 630 maxHeight = 52 }
+   instantTextBoxType = { name = "action_title" font = "malgun_goth_24" position = { x = -10000 y = -10000 } }
    instantTextBoxType = { name = "action_desc" font = "malgun_goth_24" position = { x = -10000 y = -10000 } }
    listBoxType = {
     name = "option_list"
-    position = { x = 22 y = 124 }
-    size = { x = 836 y = 424 }
+    position = { x = 24 y = 88 }
+    size = { x = 964 y = 484 }
     spacing = 0
     scrollbarType = "standardlistbox_slider"
     backGround = ""
@@ -113,35 +114,44 @@ guiTypes = {
    name = "hub_title"
    text = "auto_qol_hub_title"
    font = "malgun_goth_24"
-   position = { x = 22 y = 24 }
-   maxWidth = 786
-   maxHeight = 30
+   position = { x = 70 y = 33 }
+   maxWidth = 132
+   maxHeight = 34
+   alwaysTransparent = yes
+  }
+  instantTextBoxType = {
+   name = "modules"
+   text = "auto_qol_hub_modules"
+   font = "malgun_goth_24"
+   position = { x = 228 y = 22 }
+   maxWidth = 680
+   maxHeight = 32
    alwaysTransparent = yes
   }
   instantTextBoxType = {
    name = "hub_construction"
    text = "auto_qol_hub_construction"
-   font = "cg_16b"
-   position = { x = 22 y = 96 }
-   maxWidth = 406
-   maxHeight = 24
+   font = "malgun_goth_24"
+   position = { x = 248 y = 98 }
+   maxWidth = 324
+   maxHeight = 32
    alwaysTransparent = yes
   }
   instantTextBoxType = {
    name = "hub_governance"
    text = "auto_qol_hub_governance"
-   font = "cg_16b"
-   position = { x = 452 y = 96 }
-   maxWidth = 406
-   maxHeight = 24
+   font = "malgun_goth_24"
+   position = { x = 632 y = 98 }
+   maxWidth = 324
+   maxHeight = 32
    alwaysTransparent = yes
   }
   instantTextBoxType = {
    name = "hub_settings"
    text = "auto_qol_hub_settings"
    font = "cg_16b"
-   position = { x = 22 y = 402 }
-   maxWidth = 836
+   position = { x = 28 y = 104 }
+   maxWidth = 168
    maxHeight = 24
    alwaysTransparent = yes
   }
@@ -150,9 +160,9 @@ guiTypes = {
    buttonText = "auto_qol_hub_envoy_on"
    buttonFont = "cg_16b"
    format = center
-   position = { x = 22 y = 436 }
-   size = { x = 406 y = 25 }
-   quadTextureSprite = "GFX_button_light"
+   position = { x = 24 y = 142 }
+   size = { x = 172 y = 42 }
+   quadTextureSprite = "GFX_auto_qol_moon_accent"
    effect = "auto_qol_hub_envoy_on"
   }
   effectButtonType = {
@@ -160,9 +170,9 @@ guiTypes = {
    buttonText = "auto_qol_hub_envoy_off"
    buttonFont = "cg_16b"
    format = center
-   position = { x = 22 y = 436 }
-   size = { x = 406 y = 25 }
-   quadTextureSprite = "GFX_button_light"
+   position = { x = 24 y = 142 }
+   size = { x = 172 y = 42 }
+   quadTextureSprite = "GFX_auto_qol_moon_quiet"
    effect = "auto_qol_hub_envoy_off"
   }
   effectButtonType = {
@@ -170,9 +180,9 @@ guiTypes = {
    buttonText = "auto_qol_hub_pool_on"
    buttonFont = "cg_16b"
    format = center
-   position = { x = 452 y = 436 }
-   size = { x = 406 y = 25 }
-   quadTextureSprite = "GFX_button_light"
+   position = { x = 24 y = 194 }
+   size = { x = 172 y = 42 }
+   quadTextureSprite = "GFX_auto_qol_moon_accent"
    effect = "auto_qol_hub_pool_on"
   }
   effectButtonType = {
@@ -180,109 +190,82 @@ guiTypes = {
    buttonText = "auto_qol_hub_pool_off"
    buttonFont = "cg_16b"
    format = center
-   position = { x = 452 y = 436 }
-   size = { x = 406 y = 25 }
-   quadTextureSprite = "GFX_button_light"
+   position = { x = 24 y = 194 }
+   size = { x = 172 y = 42 }
+   quadTextureSprite = "GFX_auto_qol_moon_quiet"
    effect = "auto_qol_hub_pool_off"
   }
 
  }
-
  containerWindowType = {
-  name = "auto_qol_hub_nav2_0"
-  position = { x = 0 y = 0 }
-  size = { width = 986 height = 0 }
+  name = "auto_qol_hub_close_button"
+  size = { width = 172 height = 1 }
   moveable = no
   buttonType = {
    name = "option_button"
-   quadTextureSprite = "GFX_button_light"
-   position = { x = 165 y = 544 }
-   size = { x = 300 y = 32 }
+   quadTextureSprite = "GFX_auto_qol_moon_quiet"
+   position = { x = 0 y = 438 }
+   size = { x = 172 y = 40 }
    font = "cg_16b"
    text = "OPTION_TEXT"
   }
   overlappingElementsBoxType = { name = "trigger_icons" position = { x = -10000 y = -10000 } size = { x = 0 y = 0 } }
   overlappingElementsBoxType = { name = "effect_icons" position = { x = -10000 y = -10000 } size = { x = 0 y = 0 } }
  }
-
  containerWindowType = {
-  name = "auto_qol_hub_nav2_1"
-  position = { x = 0 y = 0 }
-  size = { width = 986 height = 0 }
+  name = "auto_qol_hub_side_0"
+  size = { width = 172 height = 1 }
   moveable = no
   buttonType = {
    name = "option_button"
-   quadTextureSprite = "GFX_button_light"
-   position = { x = 495 y = 544 }
-   size = { x = 300 y = 32 }
+   quadTextureSprite = "GFX_auto_qol_moon_button"
+   position = { x = 0 y = 161 }
+   size = { x = 172 y = 40 }
    font = "cg_16b"
    text = "OPTION_TEXT"
   }
   overlappingElementsBoxType = { name = "trigger_icons" position = { x = -10000 y = -10000 } size = { x = 0 y = 0 } }
   overlappingElementsBoxType = { name = "effect_icons" position = { x = -10000 y = -10000 } size = { x = 0 y = 0 } }
  }
-
  containerWindowType = {
-  name = "auto_qol_hub_nav4_0"
-  position = { x = 0 y = 0 }
-  size = { width = 986 height = 0 }
+  name = "auto_qol_hub_side_1"
+  size = { width = 172 height = 1 }
   moveable = no
   buttonType = {
    name = "option_button"
-   quadTextureSprite = "GFX_button_light"
-   position = { x = 0 y = 544 }
-   size = { x = 235 y = 32 }
+   quadTextureSprite = "GFX_auto_qol_moon_button"
+   position = { x = 0 y = 210 }
+   size = { x = 172 y = 40 }
    font = "cg_16b"
    text = "OPTION_TEXT"
   }
   overlappingElementsBoxType = { name = "trigger_icons" position = { x = -10000 y = -10000 } size = { x = 0 y = 0 } }
   overlappingElementsBoxType = { name = "effect_icons" position = { x = -10000 y = -10000 } size = { x = 0 y = 0 } }
  }
-
  containerWindowType = {
-  name = "auto_qol_hub_nav4_1"
-  position = { x = 0 y = 0 }
-  size = { width = 986 height = 0 }
+  name = "auto_qol_hub_side_2"
+  size = { width = 172 height = 1 }
   moveable = no
   buttonType = {
    name = "option_button"
-   quadTextureSprite = "GFX_button_light"
-   position = { x = 247 y = 544 }
-   size = { x = 235 y = 32 }
+   quadTextureSprite = "GFX_auto_qol_moon_button"
+   position = { x = 0 y = 259 }
+   size = { x = 172 y = 40 }
    font = "cg_16b"
    text = "OPTION_TEXT"
   }
   overlappingElementsBoxType = { name = "trigger_icons" position = { x = -10000 y = -10000 } size = { x = 0 y = 0 } }
   overlappingElementsBoxType = { name = "effect_icons" position = { x = -10000 y = -10000 } size = { x = 0 y = 0 } }
  }
-
  containerWindowType = {
-  name = "auto_qol_hub_nav4_2"
-  position = { x = 0 y = 0 }
-  size = { width = 986 height = 0 }
+  name = "auto_qol_hub_side_3"
+  size = { width = 172 height = 1 }
   moveable = no
   buttonType = {
    name = "option_button"
-   quadTextureSprite = "GFX_button_light"
-   position = { x = 494 y = 544 }
-   size = { x = 235 y = 32 }
-   font = "cg_16b"
-   text = "OPTION_TEXT"
-  }
-  overlappingElementsBoxType = { name = "trigger_icons" position = { x = -10000 y = -10000 } size = { x = 0 y = 0 } }
-  overlappingElementsBoxType = { name = "effect_icons" position = { x = -10000 y = -10000 } size = { x = 0 y = 0 } }
- }
-
- containerWindowType = {
-  name = "auto_qol_hub_nav4_3"
-  position = { x = 0 y = 0 }
-  size = { width = 986 height = 0 }
-  moveable = no
-  buttonType = {
-   name = "option_button"
-   quadTextureSprite = "GFX_button_light"
-   position = { x = 741 y = 544 }
-   size = { x = 235 y = 32 }
+   quadTextureSprite = "GFX_auto_qol_moon_button"
+   position = { x = 0 y = 308 }
+   size = { x = 172 y = 40 }
    font = "cg_16b"
    text = "OPTION_TEXT"
   }
@@ -291,13 +274,13 @@ guiTypes = {
  }
  containerWindowType = {
   name = "auto_qol_hub_card_0"
-  size = { width = 836 height = 1 }
-  position = { x = 0 y = 0 }
+  size = { width = 552 height = 1 }
+  moveable = no
   buttonType = {
    name = "option_button"
-   quadTextureSprite = "GFX_button_light"
-   position = { x = 0 y = 12 }
-   size = { x = 406 y = 38 }
+   quadTextureSprite = "GFX_auto_qol_moon_button"
+   position = { x = 224 y = 53 }
+   size = { x = 328 y = 56 }
    font = "cg_16b"
    text = "OPTION_TEXT"
   }
@@ -306,13 +289,13 @@ guiTypes = {
  }
  containerWindowType = {
   name = "auto_qol_hub_card_1"
-  size = { width = 836 height = 1 }
-  position = { x = 0 y = 0 }
+  size = { width = 552 height = 1 }
+  moveable = no
   buttonType = {
    name = "option_button"
-   quadTextureSprite = "GFX_button_light"
-   position = { x = 0 y = 61 }
-   size = { x = 406 y = 38 }
+   quadTextureSprite = "GFX_auto_qol_moon_button"
+   position = { x = 224 y = 126 }
+   size = { x = 328 y = 56 }
    font = "cg_16b"
    text = "OPTION_TEXT"
   }
@@ -321,13 +304,13 @@ guiTypes = {
  }
  containerWindowType = {
   name = "auto_qol_hub_card_2"
-  size = { width = 836 height = 1 }
-  position = { x = 0 y = 0 }
+  size = { width = 552 height = 1 }
+  moveable = no
   buttonType = {
    name = "option_button"
-   quadTextureSprite = "GFX_button_light"
-   position = { x = 0 y = 110 }
-   size = { x = 406 y = 38 }
+   quadTextureSprite = "GFX_auto_qol_moon_button"
+   position = { x = 224 y = 199 }
+   size = { x = 328 y = 56 }
    font = "cg_16b"
    text = "OPTION_TEXT"
   }
@@ -336,13 +319,13 @@ guiTypes = {
  }
  containerWindowType = {
   name = "auto_qol_hub_card_3"
-  size = { width = 836 height = 1 }
-  position = { x = 0 y = 0 }
+  size = { width = 936 height = 1 }
+  moveable = no
   buttonType = {
    name = "option_button"
-   quadTextureSprite = "GFX_button_light"
-   position = { x = 430 y = 9 }
-   size = { x = 406 y = 38 }
+   quadTextureSprite = "GFX_auto_qol_moon_button"
+   position = { x = 608 y = 50 }
+   size = { x = 328 y = 56 }
    font = "cg_16b"
    text = "OPTION_TEXT"
   }
@@ -351,13 +334,13 @@ guiTypes = {
  }
  containerWindowType = {
   name = "auto_qol_hub_card_4"
-  size = { width = 836 height = 1 }
-  position = { x = 0 y = 0 }
+  size = { width = 936 height = 1 }
+  moveable = no
   buttonType = {
    name = "option_button"
-   quadTextureSprite = "GFX_button_light"
-   position = { x = 430 y = 58 }
-   size = { x = 406 y = 38 }
+   quadTextureSprite = "GFX_auto_qol_moon_button"
+   position = { x = 608 y = 123 }
+   size = { x = 328 y = 56 }
    font = "cg_16b"
    text = "OPTION_TEXT"
   }
@@ -366,13 +349,13 @@ guiTypes = {
  }
  containerWindowType = {
   name = "auto_qol_hub_card_5"
-  size = { width = 836 height = 1 }
-  position = { x = 0 y = 0 }
+  size = { width = 936 height = 1 }
+  moveable = no
   buttonType = {
    name = "option_button"
-   quadTextureSprite = "GFX_button_light"
-   position = { x = 430 y = 107 }
-   size = { x = 406 y = 38 }
+   quadTextureSprite = "GFX_auto_qol_moon_button"
+   position = { x = 608 y = 196 }
+   size = { x = 328 y = 56 }
    font = "cg_16b"
    text = "OPTION_TEXT"
   }
@@ -381,13 +364,13 @@ guiTypes = {
  }
  containerWindowType = {
   name = "auto_qol_hub_card_6"
-  size = { width = 836 height = 1 }
-  position = { x = 0 y = 0 }
+  size = { width = 552 height = 1 }
+  moveable = no
   buttonType = {
    name = "option_button"
-   quadTextureSprite = "GFX_button_light"
-   position = { x = 0 y = 156 }
-   size = { x = 406 y = 38 }
+   quadTextureSprite = "GFX_auto_qol_moon_button"
+   position = { x = 224 y = 269 }
+   size = { x = 328 y = 56 }
    font = "cg_16b"
    text = "OPTION_TEXT"
   }
@@ -396,13 +379,13 @@ guiTypes = {
  }
  containerWindowType = {
   name = "auto_qol_hub_card_7"
-  size = { width = 836 height = 1 }
-  position = { x = 0 y = 0 }
+  size = { width = 936 height = 1 }
+  moveable = no
   buttonType = {
    name = "option_button"
-   quadTextureSprite = "GFX_button_light"
-   position = { x = 430 y = 155 }
-   size = { x = 406 y = 38 }
+   quadTextureSprite = "GFX_auto_qol_moon_button"
+   position = { x = 608 y = 268 }
+   size = { x = 328 y = 56 }
    font = "cg_16b"
    text = "OPTION_TEXT"
   }
@@ -411,13 +394,13 @@ guiTypes = {
  }
  containerWindowType = {
   name = "auto_qol_hub_card_8"
-  size = { width = 836 height = 1 }
-  position = { x = 0 y = 0 }
+  size = { width = 936 height = 1 }
+  moveable = no
   buttonType = {
    name = "option_button"
-   quadTextureSprite = "GFX_button_light"
-   position = { x = 0 y = 204 }
-   size = { x = 406 y = 38 }
+   quadTextureSprite = "GFX_auto_qol_moon_button"
+   position = { x = 608 y = 341 }
+   size = { x = 328 y = 56 }
    font = "cg_16b"
    text = "OPTION_TEXT"
   }
@@ -425,13 +408,14 @@ guiTypes = {
   overlappingElementsBoxType = { name = "effect_icons" position = { x = -10000 y = -10000 } size = { x = 0 y = 0 } }
  }
  containerWindowType = {
-  name = "auto_qol_hub_close_button"
-  size = { width = 836 height = 0 }
+  name = "auto_qol_hub_card_9"
+  size = { width = 552 height = 1 }
+  moveable = no
   buttonType = {
    name = "option_button"
-   quadTextureSprite = "GFX_button_light"
-   position = { x = 215 y = 380 }
-   size = { x = 406 y = 32 }
+   quadTextureSprite = "GFX_auto_qol_moon_button"
+   position = { x = 224 y = 340 }
+   size = { x = 328 y = 56 }
    font = "cg_16b"
    text = "OPTION_TEXT"
   }

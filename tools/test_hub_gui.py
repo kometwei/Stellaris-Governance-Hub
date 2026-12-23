@@ -53,7 +53,7 @@ class HubGuiTests(unittest.TestCase):
 
         before = options(self.menu["auto_qol_menu.900"])
         after = options(self.page("auto_qol_hub.1"))
-        for key in ("auto_qol_menu.tradition_menu", "auto_qol_menu.planet_ascension_10", "auto_qol_military_open", "auto_qol_council_gui_open", "auto_qol_menu.assimilation", "auto_qol_menu.ascension_slots", "auto_qol_menu.psionic_bundle_ready", "auto_qol_menu.psionic_bundle_complete", "auto_qol_menu.psionic_bundle_locked"):
+        for key in ("auto_qol_menu.tradition_menu", "auto_qol_military_open", "auto_qol_council_gui_open", "auto_qol_menu.assimilation", "auto_qol_menu.ascension_slots", "auto_qol_menu.psionic_bundle_ready", "auto_qol_menu.psionic_bundle_complete", "auto_qol_menu.psionic_bundle_locked"):
             has_tooltip = any(row[0] == "custom_tooltip" for row in before[key])
             self.assertEqual([row for row in after[key] if row[0] != "custom_gui" and (row[0] != "custom_tooltip" or has_tooltip)], route(before[key]))
         self.assertNotIn("auto_qol_menu.fleet_menu", after)
@@ -64,19 +64,25 @@ class HubGuiTests(unittest.TestCase):
         page = self.page("auto_qol_hub.1")
         names = [value(rows, "name") for key, _, rows in page if key == "option" and value(rows, "name") != "auto_qol_hub_close" and not any(k == "custom_gui" and "_nav" in v for k, _, v in rows)]
         self.assertEqual(names, [
+            "auto_qol_hub_resources", "auto_qol_hub_automation", "auto_qol_hub_training", "auto_qol_hub_diplomacy",
             "auto_qol_military_open", "auto_qol_hub_megastructures",
             "auto_qol_hub_starbase_clear", "auto_qol_council_gui_open",
             "auto_qol_menu.assimilation", "auto_qol_menu.ascension_slots",
-            "auto_qol_menu.planet_ascension_10", "auto_qol_menu.psionic_bundle_ready",
+            "auto_qol_hub_planets", "auto_qol_menu.psionic_bundle_ready",
             "auto_qol_menu.psionic_bundle_complete", "auto_qol_menu.psionic_bundle_locked",
-            "auto_qol_menu.tradition_menu",
+            "auto_qol_policy_open", "auto_qol_menu.tradition_menu",
         ])
 
     def test_native_cards_fit_workspace_and_conditional_states_share_one_slot(self):
         types = value(parse(self.files["interface/auto_qol_hub.gui"]), "guiTypes")
         rectangles = []
-        flow_height = 0
-        for index in range(9):
+        flow_height = 1  # Close occupies the first native row.
+        for index in range(4):
+            template = next(v for _, _, v in types if value(v, "name") == f"auto_qol_hub_side_{index}")
+            pos = value(value(template, "buttonType"), "position")
+            self.assertEqual(int(value(pos, "y")) + 88 + flow_height, 250 + 50 * index)
+            flow_height += int(value(value(template, "size"), "height"))
+        for index in range(10):
             template = next(v for _, _, v in types if value(v, "name") == f"auto_qol_hub_card_{index}")
             entry_height = int(value(value(template, "size"), "height"))
             # All-zero content disappeared in the engine even though the
@@ -85,8 +91,8 @@ class HubGuiTests(unittest.TestCase):
             control = value(template, "buttonType")
             pos = dict((k, int(v)) for k, _, v in value(control, "position"))
             size = dict((k, int(v)) for k, _, v in value(control, "size"))
-            x, y, w, h = pos["x"], pos["y"] + 124 + flow_height, size["x"], size["y"]
-            self.assertTrue(0 <= x < x + w <= 836 and 124 <= y < y + h <= 374)
+            x, y, w, h = pos["x"] + 24, pos["y"] + 88 + flow_height, size["x"], size["y"]
+            self.assertTrue(228 <= x < x + w <= 980 and 138 <= y < y + h <= 532)
             for bx, by, bw, bh in rectangles:
                 self.assertFalse(x < bx + bw and x + w > bx and y < by + bh and y + h > by)
             rectangles.append((x, y, w, h))
@@ -109,7 +115,7 @@ class HubGuiTests(unittest.TestCase):
         gui = self.files["interface/auto_qol_hub.gui"]
         self.assertIn('scrollbarType = "standardtext_slider"', gui)
         self.assertIn('scrollbarType = "standardlistbox_slider"', gui)
-        self.assertIn('quadTextureSprite = "GFX_main_close_button"', gui)
+        self.assertIn('quadTextureSprite = "GFX_auto_qol_moon_close"', gui)
         self.assertNotIn('name = "auto_qol_hub_home"', gui)
         self.assertNotIn('name = "auto_qol_hub_compat"', gui)
         # Fixed effect-button navigation previously stacked visible windows.

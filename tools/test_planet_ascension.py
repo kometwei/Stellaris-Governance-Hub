@@ -34,11 +34,22 @@ class PlanetAscensionTests(unittest.TestCase):
         root = ROOT / "dist/stellaris_mod_enhancer_core"
         self.assertEqual((root / EFFECT).read_bytes(), (ROOT / EFFECT).read_bytes())
         menu = (root / "events/auto_qol_hub_gui_events.txt").read_text(encoding="utf-8")
-        self.assertIn('name = "auto_qol_menu.planet_ascension_10"', menu)
-        self.assertIn("auto_qol_ascend_owned_colonies_to_10 = yes", menu)
-        loc = (root / "localisation/simp_chinese/auto_qol_l_simp_chinese.yml").read_bytes()
+        self.assertIn('name = "auto_qol_hub_planets"', menu)
+        self.assertIn("id = auto_qol_manage.20", menu)
+        events = {value(v,"id"):v for k,_,v in parse(
+            (root/"events/auto_qol_manage_events.txt").read_text(encoding="utf-8")) if k=="country_event"}
+        loc = (root/"localisation/simp_chinese/auto_qol_manage_l_simp_chinese.yml").read_bytes()
         self.assertTrue(loc.startswith(b"\xef\xbb\xbfl_simp_chinese:"))
-        self.assertIn("auto_qol_menu.planet_ascension_10_tt:0", loc.decode("utf-8-sig"))
+        # Follow the current management menu through the tier-10 confirmation.
+        for page,target in ((20,26),(26,22),(22,210),(210,None)):
+            options=[v for k,_,v in events[f"auto_qol_manage.{page}"] if k=="option"]
+            token=f"auto_qol_manage.{target}" if target else "aqp_ascend_10_run"
+            option=next(v for v in options if token in str(v))
+            self.assertIn(value(option,"name")+":0",loc.decode("utf-8-sig"))
+        effects=parse((root/"common/scripted_effects/auto_qol_manage_effects.txt").read_text(encoding="utf-8"))
+        run=value(value(value(effects,"aqp_ascend_10_run"),"every_owned_colony"),"if")
+        self.assertIn(("has_planetary_ascension_tier","<","10"),value(run,"limit"))
+        self.assertEqual(value(run,"set_planetary_ascension_tier"),"10")
 
 
 if __name__ == "__main__":
